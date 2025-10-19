@@ -1,0 +1,2 @@
+<?php
+// Promotions index view

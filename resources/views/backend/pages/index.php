@@ -1,0 +1,2 @@
+<?php
+// Pages index view

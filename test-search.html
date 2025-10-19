@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Search Function</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .result { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Test Search Function</h1>
+
+    <div class="test-section">
+        <h3>Test 1: Check Route</h3>
+        <button onclick="testRoute()">Test Route /products/search</button>
+        <div id="route-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 2: Test Search API</h3>
+        <input type="text" id="search-query" placeholder="Enter search term..." value="GUCCI">
+        <button onclick="testSearch()">Test Search API</button>
+        <div id="search-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 3: Test ProductController Search Method</h3>
+        <button onclick="testController()">Test Controller Method</button>
+        <div id="controller-result" class="result"></div>
+    </div>
+
+    <script>
+        async function testRoute() {
+            const resultDiv = document.getElementById('route-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                const response = await fetch('/products/search?q=test&limit=1');
+                const text = await response.text();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `<div class="success">✅ Route works! Status: ${response.status}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Route error! Status: ${response.status}</div><pre>${text}</pre>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        async function testSearch() {
+            const query = document.getElementById('search-query').value;
+            const resultDiv = document.getElementById('search-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                const response = await fetch(`/products/search?q=${encodeURIComponent(query)}&limit=5`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `<div class="success">✅ Search API works! Found ${data.length} results</div><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Search API error! Status: ${response.status}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        async function testController() {
+            const resultDiv = document.getElementById('controller-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                // Try to access the products page with search parameter
+                const response = await fetch('/products?search=GUCCI');
+                const text = await response.text();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `<div class="success">✅ Products page works! Status: ${response.status}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Products page error! Status: ${response.status}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

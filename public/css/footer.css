@@ -1,0 +1,312 @@
+/* 1. Main Footer Structure */
+.app-footer {
+    background-color: var(--primary-color);
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 100px;
+    padding-top: 4rem;
+    position: relative;
+}
+
+/* 2. Footer Main Grid */
+.footer-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+}
+
+/* 3. Footer Column Styles */
+.footer-column .footer-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--surface-color);
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.footer-column .footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background-color: var(--accent-color);
+}
+
+/* 4. Footer About Section */
+.footer-column.about .footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--surface-color);
+    margin-bottom: 1rem;
+}
+
+.footer-column.about p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* 5. Footer Links */
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-column ul a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+    position: relative;
+    padding-left: 15px;
+}
+
+.footer-column ul a::before {
+    content: '\f105';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 1px;
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all var(--transition-fast);
+    color: var(--accent-color);
+}
+
+.footer-column ul a:hover {
+    color: var(--surface-color);
+    padding-left: 20px;
+}
+
+.footer-column ul a:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 6. Footer Contact Section */
+.footer-column.contact ul li {
+    display: flex;
+    align-items: flex-start;
+    font-size: 0.9rem;
+}
+
+.footer-column.contact ul li i {
+    width: 20px;
+    margin-right: 10px;
+    color: var(--accent-color);
+    padding-top: 4px;
+}
+
+/* 7. Footer Subscribe Section */
+.footer-column .subscribe-title {
+    margin-top: 2rem;
+}
+
+.subscribe-form {
+    position: relative;
+    display: flex;
+    margin-top: 1rem;
+}
+
+.subscribe-form input {
+    width: 100%;
+    height: 45px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: transparent;
+    border-radius: var(--border-radius);
+    padding: 0 50px 0 15px;
+    color: var(--surface-color);
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.subscribe-form input:focus {
+    border-color: var(--accent-color);
+}
+
+.subscribe-form input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.subscribe-form button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 45px;
+    height: 45px;
+    border: none;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all var(--transition-fast);
+}
+
+.subscribe-form button:hover {
+    background-color: var(--surface-color);
+}
+
+/* 8. Social Icons */
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--surface-color);
+    font-size: 1rem;
+    transition: all var(--transition-medium);
+}
+
+.social-icon:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    transform: translateY(-5px) rotate(360deg);
+}
+
+/* 9. Social Links (Alternative) */
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: all var(--transition-medium);
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+/* 10. Footer Bottom */
+.footer-bottom {
+    background-color: #111;
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 0.85rem;
+    position: relative;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+/* 11. Footer Horizontal Rule */
+.app-footer hr {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 12. Particles Container (if used) */
+#particles-footer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.app-footer .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* 13. Responsive Footer Styles */
+@media (max-width: 992px) {
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .app-footer {
+        margin-top: 50px;
+        padding-top: 2rem;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding-bottom: 2rem;
+    }
+
+    .footer-column.about .footer-logo {
+        font-size: 1.5rem;
+    }
+
+    .footer-column .footer-title {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .social-icons {
+        justify-content: flex-start;
+    }
+
+    .social-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+
+    .footer-bottom {
+        padding: 1rem 0;
+        font-size: 0.8rem;
+    }
+}
+
+/* 14. Footer Logo Animation */
+.app-footer .logo {
+    transition: all var(--transition-fast);
+}
+
+.app-footer .logo:hover {
+    transform: scale(1.05);
+}
+
+.app-footer .logo i {
+    color: var(--accent-color);
+}
+
+/* 15. Footer Text Utilities */
+.app-footer .text-light {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.app-footer .text-light:hover {
+    color: var(--surface-color) !important;
+}
+
+.app-footer .text-primary {
+    color: var(--accent-color) !important;
+}
+
+/* 16. Footer Focus States for Accessibility */
+.subscribe-form input:focus,
+.subscribe-form button:focus,
+.social-icon:focus,
+.social-links a:focus,
+.footer-column ul a:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}

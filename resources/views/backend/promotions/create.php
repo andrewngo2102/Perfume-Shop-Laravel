@@ -1,0 +1,2 @@
+<?php
+// Promotion create view

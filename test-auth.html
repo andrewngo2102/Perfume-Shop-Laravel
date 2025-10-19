@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Authentication</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .result { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+        .error { color: red; }
+        .success { color: green; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>Test Authentication Functions</h1>
+
+    <div class="test-section">
+        <h3>Test 1: Check User Model</h3>
+        <button onclick="testUserModel()">Test User Model Methods</button>
+        <div id="user-model-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 2: Test Login API</h3>
+        <input type="email" id="login-email" placeholder="Email" value="Nguyennhuy4435@gmail.com">
+        <input type="password" id="login-password" placeholder="Password" value="123456">
+        <button onclick="testLogin()">Test Login</button>
+        <div id="login-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 3: Test Register API</h3>
+        <input type="text" id="reg-name" placeholder="Full Name" value="Test User">
+        <input type="email" id="reg-email" placeholder="Email" value="test@example.com">
+        <input type="password" id="reg-password" placeholder="Password" value="123456">
+        <input type="password" id="reg-confirm" placeholder="Confirm Password" value="123456">
+        <button onclick="testRegister()">Test Register</button>
+        <div id="register-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 4: Check Routes</h3>
+        <button onclick="testRoutes()">Test Auth Routes</button>
+        <div id="routes-result" class="result"></div>
+    </div>
+
+    <script>
+        async function testUserModel() {
+            const resultDiv = document.getElementById('user-model-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                // Test findByEmail method
+                const response = await fetch('/debug-auth', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'findByEmail',
+                        email: 'Nguyennhuy4435@gmail.com'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `<div class="success">✅ User Model works!</div><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ User Model error!</div><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const resultDiv = document.getElementById('login-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                const formData = new FormData();
+                formData.append('email', email);
+                formData.append('password', password);
+
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const text = await response.text();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `<div class="success">✅ Login successful! Redirecting...</div>`;
+                    // Check if redirected to home
+                    setTimeout(() => {
+                        if (window.location.pathname === '/') {
+                            resultDiv.innerHTML += `<div class="success">✅ Successfully redirected to home!</div>`;
+                        }
+                    }, 1000);
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Login failed! Status: ${response.status}</div><pre>${text}</pre>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        async function testRegister() {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const resultDiv = document.getElementById('register-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                const formData = new FormData();
+                formData.append('ho_ten', name);
+                formData.append('email', email);
+                formData.append('password', password);
+                formData.append('password_confirmation', confirm);
+
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const text = await response.text();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `<div class="success">✅ Registration successful!</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Registration failed! Status: ${response.status}</div><pre>${text}</pre>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        async function testRoutes() {
+            const resultDiv = document.getElementById('routes-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            const routes = ['/login', '/register', '/forgot-password'];
+
+            for (let route of routes) {
+                try {
+                    const response = await fetch(route);
+                    const text = await response.text();
+
+                    if (response.ok) {
+                        resultDiv.innerHTML += `<div class="success">✅ ${route} - OK</div>`;
+                    } else {
+                        resultDiv.innerHTML += `<div class="error">❌ ${route} - Error (${response.status})</div>`;
+                    }
+                } catch (error) {
+                    resultDiv.innerHTML += `<div class="error">❌ ${route} - Network error</div>`;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

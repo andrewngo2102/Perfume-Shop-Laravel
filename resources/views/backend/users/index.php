@@ -1,0 +1,2 @@
+<?php
+// Users index view

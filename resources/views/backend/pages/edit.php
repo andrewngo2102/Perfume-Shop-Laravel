@@ -1,0 +1,2 @@
+<?php
+// Page edit view

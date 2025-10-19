@@ -1,0 +1,2 @@
+<?php
+// Promotion edit view

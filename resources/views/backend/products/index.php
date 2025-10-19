@@ -1,0 +1,2 @@
+<?php
+// Products index view
