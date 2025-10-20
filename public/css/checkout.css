@@ -1,5 +1,4 @@
 .checkout-wrapper {
-    background: #f9fafb;
     min-height: calc(100vh - 160px);
     padding: 3rem 0;
 }
@@ -80,7 +79,7 @@
 }
 
 .checkout-card .card-header i {
-    color: #2563eb;
+    color: var(--primary-color);
     font-size: 1.1rem;
 }
 
@@ -116,7 +115,7 @@
 .checkout-card .form-control:focus,
 .checkout-card .form-select:focus,
 .checkout-card textarea:focus {
-    border-color: #2563eb;
+    border-color: var(--primary-color);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
     background: #ffffff;
 }
@@ -128,21 +127,17 @@
 
 /* Radio Options */
 .checkout-card .form-check {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    padding: .9rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: #fff;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 0.75rem;
+    background: #f9fafb;
+    transition: all 0.2s ease;
     cursor: pointer;
-    transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
 }
 
 .checkout-card .form-check:hover {
-    border-color: #2563eb;
+    border-color: var(--primary-color);
     background: #eff6ff;
 }
 
@@ -150,34 +145,30 @@
     margin-bottom: 0;
 }
 
-.checkout-card .form-check-input[type="radio"] {
-    -webkit-appearance: radio !important;
-    appearance: auto;
-
-    accent-color: #2563eb !important;
-
-    width: 18px;
-    height: 18px;
+.checkout-card .form-check .form-check-input[type="radio"] {
+    position: absolute;
+    left: 60px;
 }
 
-.checkout-card .form-check:has(.form-check-input:checked) {
-    border-color: #2563eb;
-    background: #eff6ff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+.checkout-card .form-check .form-check-label {
+    position: relative;
+    padding-left: 25px;
+    color: #374151;
+    font-weight: 500;
+    margin-bottom: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
 }
 
-.checkout-card .form-check:has(.form-check-input:checked) .form-check-label {
-    color: #111827;
-    font-weight: 600;
+.checkout-card .form-check-input {
+    margin-top: 0.2rem;
 }
 
-.checkout-card .form-check:has(.form-check-input:checked) .badge {
-    background: #e0e7ff;
-    color: #1d4ed8;
-}
-
-.checkout-card .form-check:has(.form-check-input:focus-visible) {
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, .18);
+.checkout-card .form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
 }
 
 .checkout-card .form-check-input:focus {
@@ -186,10 +177,12 @@
 
 .checkout-card .form-check-label {
     color: #374151;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .checkout-card .form-check .badge {
+    background-color: var(--primary-color) !important;
+    color: white !important;
     font-size: 0.9rem;
     font-weight: 600;
 }
@@ -388,7 +381,7 @@
     margin-bottom: 2rem;
 }
 
-.order-summary-box>div {
+.order-summary-box > div {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -605,7 +598,6 @@
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 991.98px) {
-
     .checkout-wrapper,
     .thank-you-page {
         padding: 2rem 0;

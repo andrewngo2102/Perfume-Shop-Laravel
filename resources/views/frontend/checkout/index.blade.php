@@ -110,7 +110,7 @@
                                                 data-fee="{{ $sm->phi_van_chuyen }}"
                                                 @if ($i===0) checked @endif>
                                             <label class="form-check-label" for="ship{{ $sm->phuong_thuc_van_chuyen_id }}">
-                                                <strong>{{ $sm->ten_phuong_thuc_vc }}</strong>
+                                                {{ $sm->ten_phuong_thuc_vc }}
                                             </label>
                                         </div>
                                         <span class="badge rounded-pill bg-light text-dark px-3 py-2">

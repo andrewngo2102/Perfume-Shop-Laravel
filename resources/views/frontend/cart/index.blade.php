@@ -8,10 +8,6 @@
     <link rel="stylesheet" href="{{ asset('css/cart.css') }}">
 
     <div class="cart-page container py-5">
-        <div class="cart-header mb-4">
-            <h1 class="page-title">Giỏ hàng của bạn</h1>
-            <p class="page-subtitle text-muted">Hoàn tất đơn hàng của bạn với những sản phẩm yêu thích.</p>
-        </div>
 
         @if (!$cart || !isset($cart['items']) || (is_object($cart['items']) && $cart['items']->isEmpty()) || (is_array($cart['items']) && count($cart['items']) === 0))
         <div class="cart-empty-state text-center">
@@ -23,6 +19,10 @@
             <a href="{{ route('products.index') }}" class="btn btn-primary empty-btn">Tiếp tục mua sắm</a>
         </div>
         @else
+        <div class="cart-header mb-4">
+            <h1 class="page-title">Giỏ hàng của bạn</h1>
+            <p class="page-subtitle text-muted">Hoàn tất đơn hàng của bạn với những sản phẩm yêu thích.</p>
+        </div>
         <div class="row g-4 cart-layout">
             <!-- Danh sách sản phẩm -->
             <div class="col-lg-8">
