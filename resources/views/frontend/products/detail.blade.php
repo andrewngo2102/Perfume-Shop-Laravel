@@ -3,48 +3,371 @@
 @section('title', $product->ten_san_pham ?? 'Chi tiết sản phẩm')
 
 @section('content')
-@include('partials.flash_message')
+<link rel="stylesheet" href="{{ asset('css/product-detail.css') }}">
 
-<div class="product-detail-page container py-4 py-lg-5">
-    <div class="row g-4 g-lg-5">
-        <!-- Cột Trái: Thư viện ảnh -->
-        <div class="col-lg-6 product-gallery-container">
-            <div class="product-gallery position-sticky" style="top: 100px;">
-                <div class="gallery-main-image mb-3 shadow-sm">
-                    <img src="/{{ $images && (is_object($images) || is_array($images)) && (is_object($images) ? $images->count() > 0 : count($images) > 0) ? (is_object($images) ? $images[0]->duong_dan_anh : $images[0]['duong_dan_anh']) : 'https://placehold.co/600x600/f6f9fc/32325d?text=No+Image' }}"
-                         alt="Ảnh chính của {{ $product->ten_san_pham }}"
+@php
+$imageCollection = collect();
+if ($images && (is_object($images) || is_array($images))) {
+    if ($images instanceof \Illuminate\Contracts\Pagination\Paginator) {
+        $imageCollection = collect($images->items());
+    } else {
+        $imageCollection = collect($images);
+    }
+}
+
+$reviewCollection = collect();
+if ($reviews && (is_object($reviews) || is_array($reviews))) {
+    if ($reviews instanceof \Illuminate\Contracts\Pagination\Paginator) {
+        $reviewCollection = collect($reviews->items());
+    } else {
+        $reviewCollection = collect($reviews);
+    }
+}
+
+$reviewCount = $reviewCollection->count();
+$averageRating = $reviewCount > 0
+    ? round($reviewCollection->avg(function ($item) {
+        return is_object($item) ? ($item->so_sao ?? 0) : ($item['so_sao'] ?? 0);
+    }), 1)
+    : 0;
+
+$ratingBreakdown = [];
+for ($i = 5; $i >= 1; $i--) {
+    $ratingBreakdown[$i] = $reviewCollection->filter(function ($item) use ($i) {
+        $rating = is_object($item) ? ($item->so_sao ?? 0) : ($item['so_sao'] ?? 0);
+        return intval($rating) === $i;
+    })->count();
+}
+
+$defaultImage = $imageCollection->isNotEmpty()
+    ? (is_object($imageCollection->first()) ? $imageCollection->first()->duong_dan_anh : ($imageCollection->first()['duong_dan_anh'] ?? ''))
+    : '';
+
+$variantCollection = collect();
+if ($variants && (is_object($variants) || is_array($variants))) {
+    if ($variants instanceof \Illuminate\Contracts\Pagination\Paginator) {
+        $variantCollection = collect($variants->items());
+    } else {
+        $variantCollection = collect($variants);
+    }
+}
+
+$primaryVariant = $variantCollection->first();
+$primarySku = $primaryVariant ? (is_object($primaryVariant) ? ($primaryVariant->ma_sku ?? 'N/A') : ($primaryVariant['ma_sku'] ?? 'N/A')) : 'N/A';
+$primarySalePrice = $primaryVariant ? (is_object($primaryVariant) ? ($primaryVariant->gia_khuyen_mai ?? $primaryVariant->gia ?? 0) : ($primaryVariant['gia_khuyen_mai'] ?? $primaryVariant['gia'] ?? 0)) : 0;
+$primaryPrice = $primaryVariant ? (is_object($primaryVariant) ? ($primaryVariant->gia ?? 0) : ($primaryVariant['gia'] ?? 0)) : 0;
+@endphp
+
+<div class="product-detail-page container py-5">
+    <div class="product-hero row g-5 align-items-start">
+        <div class="col-lg-6">
+            <div class="product-media">
+                <div class="product-main-image">
+                    <img src="/{{ $defaultImage ?: 'https://placehold.co/800x800/f6f9fc/32325d?text=No+Image' }}"
+                         alt="Ảnh sản phẩm {{ $product->ten_san_pham }}"
                          id="main-product-image"
-                         class="img-fluid w-100">
+                         class="img-fluid">
+                </div>
+                @if($imageCollection->count() > 1)
+                <div class="product-thumbnail-list">
+                    @foreach($imageCollection as $index => $image)
+                    @php
+                    $path = is_object($image) ? $image->duong_dan_anh : ($image['duong_dan_anh'] ?? '');
+                    @endphp
+                    <button type="button"
+                            class="thumbnail-button {{ $index === 0 ? 'active' : '' }}"
+                            data-large-src="/{{ $path }}">
+                        <img src="/{{ $path }}"
+                             alt="Ảnh {{ $index + 1 }} của {{ $product->ten_san_pham }}"
+                             class="img-fluid">
+                    </button>
+                    @endforeach
+                </div>
+                @endif
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="product-summary">
+                <div class="brand-chip">{{ $brand->ten_thuong_hieu ?? 'Chưa xác định' }}</div>
+                <h1 class="product-title">{{ $product->ten_san_pham }}</h1>
+
+                <div class="product-meta">
+                    <div class="meta-rating">
+                        <div class="rating-value">{{ number_format($averageRating, 1) }}</div>
+                        <div class="rating-stars">
+                            @for ($i = 1; $i <= 5; $i++)
+                                <i class="{{ $i <= round($averageRating) ? 'fas' : 'far' }} fa-star"></i>
+                            @endfor
+                        </div>
+                        <span class="rating-count">({{ $reviewCount }} đánh giá)</span>
+                    </div>
+                    <div class="meta-extra">
+                        <span class="sku-label">SKU: <strong id="product-sku">{{ $primarySku }}</strong></span>
+                    </div>
                 </div>
 
-                @if($images && (is_object($images) || is_array($images)) && (is_object($images) ? $images->count() > 1 : count($images) > 1))
-                <div class="thumbnail-swiper swiper-container">
-                    <div class="swiper-wrapper">
-                        @foreach($images as $index => $image)
-                        <div class="swiper-slide {{ $index === 0 ? 'swiper-slide-thumb-active' : '' }}" style="width:100px;height:100px;cursor:pointer;">
-                            <img src="/{{ is_object($image) ? $image->duong_dan_anh : $image['duong_dan_anh'] }}"
-                                 alt="Thumbnail {{ $index + 1 }} for {{ $product->ten_san_pham }}"
-                                 class="thumbnail-item img-fluid"
-                                 style="width:100%;height:100%;object-fit:cover;"
-                                 data-large-src="/{{ is_object($image) ? $image->duong_dan_anh : $image['duong_dan_anh'] }}">
+                <div class="product-price-block">
+                    <div class="product-current-price">{{ number_format($primarySalePrice, 0, ',', '.') }}đ</div>
+                    @if($primarySalePrice && $primarySalePrice < $primaryPrice)
+                        <div class="product-original-price">{{ number_format($primaryPrice, 0, ',', '.') }}đ</div>
+                    @endif
+                </div>
+
+                <div class="product-highlights">
+                    <div class="highlight-card">
+                        <span class="highlight-title">Vận chuyển</span>
+                        <p>Miễn phí toàn quốc cho đơn từ 1.000.000đ</p>
+                    </div>
+                    <div class="highlight-card">
+                        <span class="highlight-title">Bảo hành</span>
+                        <p>Đổi trả trong vòng 7 ngày nếu có lỗi nhà sản xuất</p>
+                    </div>
+                    <div class="highlight-card">
+                        <span class="highlight-title">Hỗ trợ</span>
+                        <p>Tư vấn mùi hương 24/7 qua hotline &amp; chat</p>
+                    </div>
+                </div>
+
+                <form class="add-to-cart-form mt-4">
+                    @csrf
+
+                    @if($variantCollection->count() > 1)
+                    <div class="form-section">
+                        <label class="section-label">Dung tích</label>
+                        <div class="variant-options">
+                            @foreach($variantCollection as $index => $variant)
+                            @php
+                            $variantId = is_object($variant) ? $variant->bien_the_id : ($variant['bien_the_id'] ?? '')
+                            @endphp
+                            <input type="radio"
+                                id="variant_{{ $variantId }}"
+                                name="bien_the_id"
+                                value="{{ $variantId }}"
+                                class="variant-radio"
+                                data-price="{{ is_object($variant) ? ($variant->gia ?? 0) : ($variant['gia'] ?? 0) }}"
+                                data-sale-price="{{ is_object($variant) ? ($variant->gia_khuyen_mai ?? '') : ($variant['gia_khuyen_mai'] ?? '') }}"
+                                data-sku="{{ is_object($variant) ? ($variant->ma_sku ?? '') : ($variant['ma_sku'] ?? '') }}"
+                                {{ $index === 0 ? 'checked' : '' }}>
+                            <label for="variant_{{ $variantId }}" class="variant-option">
+                                {{ is_object($variant) ? ($variant->dung_tich ?? '') : ($variant['dung_tich'] ?? '') }} ml
+                            </label>
+                            @endforeach
+                        </div>
+                    </div>
+                    @elseif($variantCollection->count() === 1)
+                    <input type="hidden"
+                           name="bien_the_id"
+                           value="{{ is_object($primaryVariant) ? ($primaryVariant->bien_the_id ?? '') : ($primaryVariant['bien_the_id'] ?? '') }}">
+                    @endif
+
+                    <div class="form-section">
+                        <label for="quantity-input" class="section-label">Số lượng</label>
+                        <div class="quantity-controller">
+                            <button class="quantity-btn btn-minus" type="button"><i class="fas fa-minus"></i></button>
+                            <input type="text" id="quantity-input" class="quantity-input" value="1" min="1" name="so_luong">
+                            <button class="quantity-btn btn-plus" type="button"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="form-section action-buttons">
+                        <button type="submit" class="btn-add-to-cart-main">
+                            <i class="fas fa-shopping-bag"></i>
+                            Thêm vào giỏ hàng
+                        </button>
+                        <button type="button"
+                                class="wishlist-btn icon-button"
+                                data-product-id="{{ $product->san_pham_id }}">
+                            <i class="{{ in_array($product->san_pham_id, $wishlistProductIds ?? []) ? 'fas' : 'far' }} fa-heart"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-info-panels row g-4 mt-5">
+        <div class="col-lg-7">
+            <div class="info-panel">
+                <h3 class="panel-title">Mô tả sản phẩm</h3>
+                <div class="panel-content">
+                    {!! $product->mo_ta ?? 'Chưa có mô tả cho sản phẩm này.' !!}
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h3 class="panel-title">Thông số kỹ thuật</h3>
+                <div class="panel-content">
+                    <ul class="spec-list">
+                        <li><span>Năm ra mắt</span><strong>{{ $product->nam_ra_mat ?? 'N/A' }}</strong></li>
+                        <li><span>Nồng độ</span><strong>{{ $product->nong_do ?? 'N/A' }}</strong></li>
+                        <li><span>Độ lưu hương</span><strong>{{ $product->do_luu_huong ?? 'N/A' }}</strong></li>
+                        <li><span>Độ toả hương</span><strong>{{ $product->do_toa_huong ?? 'N/A' }}</strong></li>
+                        <li><span>Hương đầu</span><strong>{{ $product->huong_dau ?? 'N/A' }}</strong></li>
+                        <li><span>Hương giữa</span><strong>{{ $product->huong_giua ?? 'N/A' }}</strong></li>
+                        <li><span>Hương cuối</span><strong>{{ $product->huong_cuoi ?? 'N/A' }}</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="info-panel">
+                <h3 class="panel-title">Vận chuyển &amp; đổi trả</h3>
+                <div class="panel-content">
+                    <ul class="bullet-list">
+                        <li>Giao hàng nhanh chóng từ 1-3 ngày làm việc</li>
+                        <li>Kiểm tra hàng trước khi thanh toán</li>
+                        <li>Miễn phí đổi trả với sản phẩm lỗi hoặc hư hỏng</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="info-panel">
+                <h3 class="panel-title">Liên hệ chuyên gia mùi hương</h3>
+                <div class="panel-content">
+                    <p>Chúng tôi sẵn sàng tư vấn để giúp bạn tìm được mùi hương phù hợp nhất.</p>
+                    <div class="contact-card">
+                        <span>Hotline: <a href="tel:19001234">1900 1234</a></span>
+                        <span>Email: <a href="mailto:support@perfumeshop.vn">support@perfumeshop.vn</a></span>
+                        <span>Chat trực tiếp qua Facebook &amp; Zalo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rating-review-section mt-5">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-4">
+                <div class="rating-summary-card">
+                    <div class="rating-summary-value">{{ number_format($averageRating, 1) }}</div>
+                    <div class="rating-summary-stars">
+                        @for ($i = 1; $i <= 5; $i++)
+                            <i class="{{ $i <= round($averageRating) ? 'fas' : 'far' }} fa-star"></i>
+                        @endfor
+                    </div>
+                    <p class="rating-summary-count">Dựa trên {{ $reviewCount }} đánh giá</p>
+                    <div class="rating-breakdown">
+                        @foreach($ratingBreakdown as $score => $count)
+                        @php
+                        $percentage = $reviewCount > 0 ? ($count / $reviewCount) * 100 : 0;
+                        @endphp
+                        <div class="rating-breakdown-row">
+                            <span>{{ $score }} sao</span>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: {{ $percentage }}%"></div>
+                            </div>
+                            <span class="count">{{ $count }}</span>
                         </div>
                         @endforeach
                     </div>
                 </div>
-                @endif
+            </div>
+            <div class="col-lg-8">
+                <div class="reviews-wrapper">
+                    <div class="reviews-header">
+                        <h3>Đánh giá từ khách hàng</h3>
+                        <span class="reviews-total">({{ $reviewCount }})</span>
+                    </div>
+                    @if($reviewCount === 0)
+                    <p class="text-muted">Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ trải nghiệm của bạn!</p>
+                    @else
+                    <div class="reviews-list">
+                        @foreach($reviewCollection as $review)
+                        @php
+                        $reviewAuthor = is_object($review) ? ($review->ho_ten ?? 'Anonymous') : ($review['ho_ten'] ?? 'Anonymous');
+                        $reviewDateValue = is_object($review) ? ($review->ngay_danh_gia ?? null) : ($review['ngay_danh_gia'] ?? null);
+                        $formattedReviewDate = $reviewDateValue ? date('d/m/Y', strtotime($reviewDateValue)) : \Carbon\Carbon::now()->format('d/m/Y');
+                        @endphp
+                        <div class="review-item">
+                            <div class="review-top">
+                                <div class="review-author">{{ $reviewAuthor }}</div>
+                                <div class="review-date">{{ $formattedReviewDate }}</div>
+                            </div>
+                            <div class="review-stars">
+                                @for($i = 1; $i <= 5; $i++)
+                                    <i class="fa-star {{ $i <= (is_object($review) ? ($review->so_sao ?? 0) : ($review['so_sao'] ?? 0)) ? 'fas' : 'far' }}"></i>
+                                @endfor
+                            </div>
+                            <p class="review-content">"{{ is_object($review) ? ($review->noi_dung ?? '') : ($review['noi_dung'] ?? '') }}"</p>
+                        </div>
+                        @endforeach
+                    </div>
+                    @endif
+                </div>
+                <div class="review-form-wrapper mt-4">
+                    <h4>Gửi đánh giá của bạn</h4>
+                    <form id="review-form">
+                        @csrf
+                        <input type="hidden" name="product_id" value="{{ $product->san_pham_id }}">
+                        <div class="form-group">
+                            <label class="form-label">Đánh giá của bạn</label>
+                            <div class="rating-input">
+                                <i class="far fa-star" data-value="1"></i>
+                                <i class="far fa-star" data-value="2"></i>
+                                <i class="far fa-star" data-value="3"></i>
+                                <i class="far fa-star" data-value="4"></i>
+                                <i class="far fa-star" data-value="5"></i>
+                            </div>
+                            <input type="hidden" name="rating" id="rating-value" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control"
+                                      name="content"
+                                      rows="4"
+                                      placeholder="Chia sẻ cảm nhận của bạn..."
+                                      required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Gửi đánh giá</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    @if($relatedProducts && (is_object($relatedProducts) || is_array($relatedProducts)) && (is_object($relatedProducts) ? $relatedProducts->count() > 0 : count($relatedProducts) > 0))
+    <div class="related-products-section mt-5">
+        <h3 class="section-title text-center">Sản phẩm liên quan</h3>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+            @foreach($relatedProducts as $related)
+            <div class="col">
+                @include('partials.product_card', ['product' => $related])
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
+    @if($featuredProducts && (is_object($featuredProducts) || is_array($featuredProducts)) && (is_object($featuredProducts) ? $featuredProducts->count() > 0 : count($featuredProducts) > 0))
+    <div class="featured-products-section mt-5">
+        <div class="section-header text-center">
+            <h2 class="section-title">Sản phẩm nổi bật</h2>
+            <p class="section-subtitle">Khám phá những mùi hương được yêu thích và bán chạy nhất tại PerfumeShop</p>
+        </div>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+            @foreach((is_object($featuredProducts) ? $featuredProducts->take(4) : array_slice($featuredProducts, 0, 4)) as $featuredProduct)
+            <div class="col d-flex align-items-stretch">
+                @include('partials.product_card', ['product' => $featuredProduct])
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+</div>
+
+@push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const mainImage = document.getElementById('main-product-image');
-    const thumbnails = document.querySelectorAll('.thumbnail-item');
+    const thumbnailButtons = document.querySelectorAll('.thumbnail-button');
 
-    thumbnails.forEach(thumb => {
-        thumb.addEventListener('click', function() {
+    thumbnailButtons.forEach(button => {
+        button.addEventListener('click', function() {
             const largeSrc = this.getAttribute('data-large-src');
             if (largeSrc && mainImage) {
                 mainImage.src = largeSrc;
-                thumbnails.forEach(t => t.parentElement.classList.remove('swiper-slide-thumb-active'));
-                this.parentElement.classList.add('swiper-slide-thumb-active');
+                thumbnailButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
             }
         });
     });
@@ -52,6 +375,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const variantRadios = document.querySelectorAll('input[name="bien_the_id"]');
     const quantityInput = document.getElementById('quantity-input');
     const dynamicPriceSpan = document.getElementById('dynamic-price');
+    const skuDisplay = document.getElementById('product-sku');
 
     function formatPrice(price) {
         return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
@@ -67,255 +391,59 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!selectedVariant) return;
 
         let price = parseFloat(selectedVariant.dataset.salePrice || selectedVariant.dataset.price || 0);
+        if (!price) {
+            price = parseFloat(selectedVariant.dataset.price || 0);
+        }
         let quantity = parseInt(quantityInput.value) || 1;
         if (quantity < 1) quantity = 1;
 
-        let totalPrice = price * quantity;
-        dynamicPriceSpan.textContent = formatPrice(totalPrice);
+        const totalPrice = price * quantity;
+        if (dynamicPriceSpan) {
+            dynamicPriceSpan.textContent = formatPrice(totalPrice);
+        }
+        if (skuDisplay) {
+            skuDisplay.textContent = selectedVariant.dataset.sku || 'N/A';
+        }
     }
 
     variantRadios.forEach(radio => {
         radio.addEventListener('change', updatePrice);
     });
-    quantityInput.addEventListener('input', updatePrice);
+    if (quantityInput) {
+        quantityInput.addEventListener('input', updatePrice);
+    }
 
     const btnMinus = document.querySelector('.btn-minus');
     const btnPlus = document.querySelector('.btn-plus');
 
-    btnMinus.addEventListener('click', () => {
-        let currentVal = parseInt(quantityInput.value) || 1;
-        if (currentVal > 1) {
-            quantityInput.value = currentVal - 1;
-            updatePrice();
-        }
-    });
+    if (btnMinus && quantityInput) {
+        btnMinus.addEventListener('click', () => {
+            let currentVal = parseInt(quantityInput.value) || 1;
+            if (currentVal > 1) {
+                quantityInput.value = currentVal - 1;
+                updatePrice();
+            }
+        });
+    }
 
-    btnPlus.addEventListener('click', () => {
-        let currentVal = parseInt(quantityInput.value) || 1;
-        quantityInput.value = currentVal + 1;
-        updatePrice();
-    });
+    if (btnPlus && quantityInput) {
+        btnPlus.addEventListener('click', () => {
+            let currentVal = parseInt(quantityInput.value) || 1;
+            quantityInput.value = currentVal + 1;
+            updatePrice();
+        });
+    }
 
     updatePrice();
-});
-</script>
-            </div>
-        </div>
 
-        <!-- Cột Phải -->
-        <div class="col-lg-6 product-info-container">
-            <div class="product-info-content">
-                <div class="mb-2">
-                    <a href="#" class="product-brand-link">{{ $brand->ten_thuong_hieu ?? 'Chưa xác định' }}</a>
-                </div>
-
-                <h1 class="product-title mb-3">{{ $product->ten_san_pham }}</h1>
-
-                <div class="d-flex align-items-center mb-3">
-                    <div class="rating-summary d-flex align-items-center">
-                        <div class="rating-stars me-2">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-                            <i class="far fa-star"></i>
-                        </div>
-                        <a href="#reviews-pane" class="text-secondary text-decoration-none">({{ $reviews ? (is_object($reviews) ? $reviews->count() : count($reviews)) : 0 }} đánh giá)</a>
-                    </div>
-                    <span class="mx-2 text-secondary">|</span>
-                    <span id="product-sku">{{ $variants && (is_object($variants) || is_array($variants)) && (is_object($variants) ? $variants->count() > 0 : count($variants) > 0) ? (is_object($variants) ? $variants[0]->ma_sku : $variants[0]['ma_sku']) : 'N/A' }}</span>
-                </div>
-
-                <div class="product-price-detail my-4">
-                    <span id="product-price" class="sale-price">
-                        {{ $variants && (is_object($variants) || is_array($variants)) && (is_object($variants) ? $variants->count() > 0 : count($variants) > 0) ? number_format((is_object($variants) ? $variants[0]->gia_khuyen_mai : $variants[0]['gia_khuyen_mai']) ?? (is_object($variants) ? $variants[0]->gia : $variants[0]['gia']),0,',','.') : 0 }}đ
-                    </span>
-                    <span id="original-price" class="original-price {{ $variants && (is_object($variants) || is_array($variants)) && (is_object($variants) ? $variants->count() > 0 : count($variants) > 0) && empty(is_object($variants) ? $variants[0]->gia_khuyen_mai : $variants[0]['gia_khuyen_mai']) ? 'd-none' : '' }}">
-
-                        {{ $variants && (is_object($variants) || is_array($variants)) && (is_object($variants) ? $variants->count() > 0 : count($variants) > 0) && !empty(is_object($variants) ? $variants[0]->gia_khuyen_mai : $variants[0]['gia_khuyen_mai']) ? number_format(is_object($variants) ? $variants[0]->gia : $variants[0]['gia'],0,',','.') . 'đ' : '' }}
-                    </span>
-                </div>
-                
-<form class="add-to-cart-form">
-    <!-- FIX: Thêm @csrf directive để tạo token -->
-    @csrf
-
-    @if($variants && (is_object($variants) || is_array($variants)) && (is_object($variants) ? $variants->count() > 1 : count($variants) > 1))
-    <div class="mb-4">
-        <label class="form-label fw-bold d-block mb-2">Dung tích:</label>
-        <div class="variant-buttons">
-            @foreach($variants as $index => $variant)
-                <input type="radio"
-                       id="variant_{{ is_object($variant) ? $variant->bien_the_id : $variant['bien_the_id'] }}"
-                       name="bien_the_id"
-                       value="{{ is_object($variant) ? $variant->bien_the_id : $variant['bien_the_id'] }}"
-                       data-price="{{ is_object($variant) ? $variant->gia : $variant['gia'] }}"
-                       data-sale-price="{{ is_object($variant) ? $variant->gia_khuyen_mai : $variant['gia_khuyen_mai'] }}"
-                       data-sku="{{ is_object($variant) ? $variant->ma_sku : $variant['ma_sku'] }}"
-                       {{ $index === 0 ? 'checked' : '' }}>
-                <label for="variant_{{ is_object($variant) ? $variant->bien_the_id : $variant['bien_the_id'] }}">{{ is_object($variant) ? $variant->dung_tich : $variant['dung_tich'] }} ml</label>
-            @endforeach
-        </div>
-    </div>
-    @elseif($variants && (is_object($variants) || is_array($variants)) && (is_object($variants) ? $variants->count() > 0 : count($variants) > 0))
-        <input type="hidden" name="bien_the_id" value="{{ is_object($variants) ? $variants[0]->bien_the_id : $variants[0]['bien_the_id'] }}">
-    @endif
-
-    <div class="mb-4">
-        <label for="quantity-input" class="form-label fw-bold d-block mb-2">Số lượng:</label>
-        <div class="quantity-input-wrapper">
-            <button class="btn-quantity btn-minus rounded-start" type="button"><i class="fas fa-minus"></i></button>
-            <input type="text" id="quantity-input" class="form-control text-center fw-bold" value="1" min="1" name="so_luong">
-            <button class="btn-quantity btn-plus rounded-end" type="button"><i class="fas fa-plus"></i></button>
-        </div>
-        <div class="mt-2">
-            <span id="dynamic-price" class="sale-price" style="font-size:1.5rem;font-weight:700;color:var(--primary-color);">
-                {{ $variants && (is_object($variants) || is_array($variants)) && (is_object($variants) ? $variants->count() > 0 : count($variants) > 0) ? number_format((is_object($variants) ? $variants[0]->gia_khuyen_mai : $variants[0]['gia_khuyen_mai']) ?? (is_object($variants) ? $variants[0]->gia : $variants[0]['gia']),0,',','.') : 0 }}đ
-            </span>
-        </div>
-    </div>
-
-    <div class="action-buttons mt-4">
-        <button type="submit" class="btn-add-to-cart-main">
-            <i class="fas fa-shopping-cart me-2"></i> Thêm vào giỏ hàng
-        </button>
-        <button type="button" class="wishlist-btn" data-product-id="{{ $product->san_pham_id }}">
-            <i class="{{ in_array($product->san_pham_id, $wishlistProductIds ?? []) ? 'fas' : 'far' }} fa-heart text-danger"></i>
-        </button>
-    </div>
-</form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Tabs -->
-    <div class="product-tabs mt-5">
-        <ul class="nav nav-tabs" id="productTab" role="tablist">
-            <li class="nav-item"><button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description-pane" type="button">Mô Tả</button></li>
-            <li class="nav-item"><button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs-pane" type="button">Thông Số</button></li>
-            <li class="nav-item"><button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews-pane" type="button">Đánh Giá ({{ $reviews && (is_object($reviews) || is_array($reviews)) ? (is_object($reviews) ? $reviews->count() : count($reviews)) : 0 }})</button></li>
-        </ul>
-        <div class="tab-content" id="productTabContent">
-            <div class="tab-pane fade show active" id="description-pane">
-                <div class="tab-inner-content">
-                    {!! $product->mo_ta ?? 'Chưa có mô tả cho sản phẩm này.' !!}
-                </div>
-            </div>
-            <div class="tab-pane fade" id="specs-pane">
-                <div class="tab-inner-content">
-                    <table class="table specs-table">
-                        <tbody>
-                            <tr><td>Năm ra mắt</td><td>{{ $product->nam_ra_mat ?? 'N/A' }}</td></tr>
-                            <tr><td>Nồng độ</td><td>{{ $product->nong_do ?? 'N/A' }}</td></tr>
-                            <tr><td>Độ lưu hương</td><td>{{ $product->do_luu_huong ?? 'N/A' }}</td></tr>
-                            <tr><td>Độ toả hương</td><td>{{ $product->do_toa_huong ?? 'N/A' }}</td></tr>
-                            <tr><td>Hương đầu</td><td>{{ $product->huong_dau ?? 'N/A' }}</td></tr>
-                            <tr><td>Hương giữa</td><td>{{ $product->huong_giua ?? 'N/A' }}</td></tr>
-                            <tr><td>Hương cuối</td><td>{{ $product->huong_cuoi ?? 'N/A' }}</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            <div class="tab-pane fade" id="reviews-pane">
-                <div class="tab-inner-content reviews-section">
-                    <div class="row">
-                        <div class="col-lg-7">
-                            <h4 class="mb-4">Đánh giá từ khách hàng</h4>
-                            @if(!$reviews || !($reviews && (is_object($reviews) || is_array($reviews))) || (is_object($reviews) ? $reviews->count() == 0 : count($reviews) == 0))
-                                <p>Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá sản phẩm này!</p>
-                            @else
-                                @foreach($reviews as $review)
-                                <div class="review-item">
-                                    <div class="d-flex justify-content-between">
-                                        <span class="fw-bold">{{ is_object($review) ? ($review->ho_ten ?? 'Anonymous') : ($review['ho_ten'] ?? 'Anonymous') }}</span>
-                                        <span class="text-secondary small">{{ date('d/m/Y', strtotime(is_object($review) ? $review->ngay_danh_gia : $review['ngay_danh_gia'])) }}</span>
-                                    </div>
-                                    <div class="rating-stars my-2">
-                                        @for($i=1;$i<=5;$i++)
-                                            <i class="fa-star {{ $i <= (is_object($review) ? $review->so_sao : $review['so_sao']) ? 'fas' : 'far empty' }}"></i>
-                                        @endfor
-                                    </div>
-                                    <p class="mb-0">"{{ is_object($review) ? $review->noi_dung : $review['noi_dung'] }}"</p>
-                                </div>
-                                @endforeach
-                            @endif
-                        </div>
-                        <div class="col-lg-5">
-                            <div class="review-form-wrapper">
-                                <h4 class="mb-3">Gửi đánh giá của bạn</h4>
-                                <form id="review-form">
-                                    @csrf
-                                    <input type="hidden" name="product_id" value="{{ $product->san_pham_id }}">
-                                    <div class="mb-3">
-                                        <label class="form-label">Đánh giá của bạn:</label>
-                                        <div class="rating-input">
-                                            <i class="far fa-star" data-value="1"></i><i class="far fa-star" data-value="2"></i>
-                                            <i class="far fa-star" data-value="3"></i><i class="far fa-star" data-value="4"></i>
-                                            <i class="far fa-star" data-value="5"></i>
-                                        </div>
-                                        <input type="hidden" name="rating" id="rating-value" required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <textarea class="form-control" name="content" rows="4" placeholder="Cảm nhận của bạn..." required></textarea>
-                                    </div>
-                                    <button type="submit" class="btn btn-primary w-100">Gửi đánh giá</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sản phẩm liên quan -->
-    @if($relatedProducts && (is_object($relatedProducts) || is_array($relatedProducts)) && (is_object($relatedProducts) ? $relatedProducts->count() > 0 : count($relatedProducts) > 0))
-    <div class="related-products-section mt-5 pt-4">
-        <h3 class="section-title text-center">Sản Phẩm Liên Quan</h3>
-        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
-            @foreach($relatedProducts as $related)
-            <div class="col">
-                {{-- Sử dụng partial product_card đã được style trong app.blade.php --}}
-                @include('partials.product_card', ['product' => $related])
-            </div>
-            @endforeach
-        </div>
-    </div>
-    @endif
-
-    <!-- [BẮT ĐẦU] KHU VỰC SẢN PHẨM NỔI BẬT ĐÃ ĐƯỢC THIẾT KẾ LẠI -->
-    @if($featuredProducts && (is_object($featuredProducts) || is_array($featuredProducts)) && (is_object($featuredProducts) ? $featuredProducts->count() > 0 : count($featuredProducts) > 0))
-    <div class="featured-products-section-new container my-5 py-5">
-        <div class="row">
-            <div class="col-12 text-center mb-5">
-                <h2 class="section-title-new">Sản Phẩm Nổi Bật</h2>
-                <p class="section-subtitle-new">Khám phá những mùi hương được yêu thích và bán chạy nhất tại PerfumeShop</p>
-            </div>
-        </div>
-        <div class="row g-4">
-            @foreach($featuredProducts->take(4) as $product) {{-- Lấy 4 sản phẩm để hiển thị --}}
-            <div class="col-6 col-md-4 col-lg-3 d-flex align-items-stretch">
-                {{-- Tái sử dụng partial 'product_card' với style đã có --}}
-                @include('partials.product_card', ['product' => $product])
-            </div>
-            @endforeach
-        </div>
-    </div>
-    @endif
-    <!-- [KẾT THÚC] KHU VỰC SẢN PHẨM NỔI BẬT ĐÃ ĐƯỢC THIẾT KẾ LẠI -->
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Existing gallery and cart JS here, but since it's already there, add review JS
-
-    // Review Star Rating JS
     const stars = document.querySelectorAll('.rating-input i');
-    const ratingInput = document.getElementById('rating-value');
+    const ratingInputField = document.getElementById('rating-value');
     let selectedRating = 0;
 
     stars.forEach(star => {
         star.addEventListener('click', function() {
             selectedRating = parseInt(this.getAttribute('data-value'));
-            ratingInput.value = selectedRating;
+            ratingInputField.value = selectedRating;
 
             stars.forEach((s, index) => {
                 if (index < selectedRating) {
@@ -328,7 +456,6 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
 
-        // Hover effect
         star.addEventListener('mouseover', function() {
             const hoverRating = parseInt(this.getAttribute('data-value'));
             stars.forEach((s, index) => {
@@ -343,20 +470,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Reset on mouseout
-    document.querySelector('.rating-input').addEventListener('mouseleave', function() {
-        stars.forEach((s, index) => {
-            if (index < selectedRating) {
-                s.classList.remove('far');
-                s.classList.add('fas');
-            } else {
-                s.classList.remove('fas');
-                s.classList.add('far');
-            }
+    const ratingContainer = document.querySelector('.rating-input');
+    if (ratingContainer) {
+        ratingContainer.addEventListener('mouseleave', function() {
+            stars.forEach((s, index) => {
+                if (index < selectedRating) {
+                    s.classList.remove('far');
+                    s.classList.add('fas');
+                } else {
+                    s.classList.remove('fas');
+                    s.classList.add('far');
+                }
+            });
         });
-    });
+    }
 
-    // Review Form Submission JS
     const reviewForm = document.getElementById('review-form');
     if (reviewForm) {
         reviewForm.addEventListener('submit', function(e) {
@@ -389,8 +517,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         s.classList.remove('fas');
                         s.classList.add('far');
                     });
-                    ratingInput.value = '';
-                    // Reload page to show new review
+                    ratingInputField.value = '';
                     location.reload();
                 } else {
                     alert('Có lỗi xảy ra: ' + (data.error || 'Không xác định'));
@@ -408,4 +535,5 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+@endpush
 @endsection

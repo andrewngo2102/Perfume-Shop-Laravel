@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.1/nouislider.min.css" xintegrity="sha512-qveKnGrvOEXLEMfFeokUUawajVRaxNH9aVHCaaVYlo6iSXrTlYURnhPG6iDMJ++SckPKEisMTlaqrQBHcNZHWQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- CSS Tùy Chỉnh -->
+    <link rel="stylesheet" href="{{ asset('css/index.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
