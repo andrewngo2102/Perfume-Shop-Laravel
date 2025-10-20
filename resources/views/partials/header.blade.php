@@ -7,7 +7,7 @@
         </a>
 
         <!-- Menu điều hướng ở giữa -->
-        <nav class="main-nav d-none d-lg-flex">
+        <nav class="main-nav d-none d-lg-flex" role="navigation" aria-label="Điều hướng chính">
             <ul class="d-flex mb-0">
                 <li><a href="{{ url('/') }}" class="nav-link {{ request()->is('/') ? 'active' : '' }}">Trang chủ</a></li>
                 <li><a href="{{ url('/products') }}" class="nav-link {{ request()->is('products*') ? 'active' : '' }}">Sản phẩm</a></li>
@@ -17,10 +17,10 @@
         </nav>
 
         <!-- Search bar giữa header -->
-        <div class="search-bar flex-grow-1 mx-3 d-none d-md-block position-relative">
+        <div class="search-bar d-none d-md-block position-relative" role="search">
             <div class="d-flex">
                 <input type="text" id="search-input" class="form-control" placeholder="Tìm kiếm nước hoa, thương hiệu..." aria-label="Search" autocomplete="off" maxlength="100">
-                <button type="button" id="search-btn" class="btn btn-outline-primary ms-2" title="Tìm kiếm">
+                <button type="button" id="search-btn" class="btn btn-outline-primary" title="Tìm kiếm">
                     <i class="fas fa-search"></i>
                 </button>
             </div>
@@ -40,13 +40,13 @@
         </div>
 
         <!-- Icon giỏ hàng và yêu thích ở góc phải -->
-        <div class="header-icons d-flex align-items-center">
-            <a href="{{ url('/cart') }}" class="icon-link me-3 position-relative" aria-label="Giỏ hàng">
+        <div class="header-icons">
+            <a href="{{ url('/cart') }}" class="icon-link position-relative" aria-label="Giỏ hàng">
                 <i class="fas fa-shopping-cart modern-icon"></i>
                 <span id="cart-count-badge" class="badge bg-danger position-absolute top-0 start-100 translate-middle modern-badge" style="display:none;">0</span>
             </a>
 
-            <a href="{{ url('/user/profile') }}" class="icon-link me-3" aria-label="Tài khoản">
+            <a href="{{ url('/user/profile') }}" class="icon-link" aria-label="Tài khoản">
                 <i class="fas fa-user modern-icon"></i>
             </a>
 
@@ -58,7 +58,7 @@
     </div>
 
     <!-- Mobile Navigation -->
-    <nav class="mobile-nav collapse d-lg-none" id="mobileNav">
+    <nav class="mobile-nav collapse d-lg-none" id="mobileNav" role="navigation" aria-label="Điều hướng trên di động">
         <div class="container">
             <ul class="list-unstyled mb-0 py-3">
                 <li><a href="{{ url('/') }}" class="nav-link {{ request()->is('/') ? 'active' : '' }}">Trang chủ</a></li>
@@ -69,10 +69,10 @@
             </ul>
 
             <!-- Search bar cho mobile -->
-            <div class="search-bar-mobile py-3 border-top position-relative">
+            <div class="search-bar-mobile py-3 border-top position-relative" role="search">
                 <div class="d-flex">
                     <input type="text" id="search-input-mobile" class="form-control" placeholder="Tìm kiếm nước hoa, thương hiệu..." aria-label="Search" autocomplete="off" maxlength="100">
-                    <button type="button" id="search-btn-mobile" class="btn btn-outline-primary ms-2" title="Tìm kiếm">
+                    <button type="button" id="search-btn-mobile" class="btn btn-outline-primary" title="Tìm kiếm">
                         <i class="fas fa-search"></i>
                     </button>
                 </div>

@@ -25,6 +25,10 @@
     --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     --transition-fast: 0.2s ease-in-out;
     --transition-medium: 0.3s ease-in-out;
+    --header-height-desktop: 84px;
+    --header-height-tablet: 72px;
+    --header-height-mobile: 64px;
+    --header-height: var(--header-height-desktop);
 }
 
 *,
@@ -58,7 +62,7 @@ a:hover {
 }
 
 .main-content {
-    padding-top: 110px;
+    padding-top: calc(var(--header-height, 84px) + 26px);
 }
 
 .section-title {
@@ -536,7 +540,6 @@ a:hover {
 
 .form-check-label {
     cursor: pointer;
-    padding-left: 26px;
     position: relative;
     user-select: none;
     font-size: 0.9rem;
@@ -545,18 +548,6 @@ a:hover {
 
 .form-check-label:hover {
     color: var(--primary-color);
-}
-
-.form-check-label::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 3px;
-    width: 16px;
-    height: 16px;
-    border: 2px solid var(--border-color);
-    background-color: #fff;
-    transition: all var(--transition-fast);
 }
 
 .filter-sidebar .form-check-input[type="radio"]+.form-check-label::before {
@@ -1151,113 +1142,6 @@ a:hover {
     background-color: var(--surface-color);
     border: 2px dashed var(--border-color);
     border-radius: var(--border-radius);
-}
-
-/* 8. Trang Đăng nhập / Đăng ký */
-.auth-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: calc(100vh - 80px);
-    /* Full height trừ đi header */
-    padding: 2rem 0;
-}
-
-.auth-card {
-    background-color: var(--surface-color);
-    border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow);
-    padding: 2.5rem 3rem;
-    border-top: 5px solid var(--accent-color);
-    width: 100%;
-    max-width: 480px;
-    /* Tăng chiều rộng cho form đăng ký */
-    opacity: 0;
-    transform: translateY(20px);
-    animation: slideUp 0.6s 0.2s ease-out forwards;
-}
-
-.auth-card-header {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-.auth-card-header .logo {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--primary-color);
-}
-
-.auth-card-title {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin-top: 1rem;
-}
-
-.auth-card-subtitle {
-    color: var(--secondary-color);
-}
-
-.auth-card .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-}
-
-/* Styles to make the default checkbox visible on the auth card */
-.auth-card .form-check-terms .form-check-input {
-    display: block;
-    margin-top: 0.2rem;
-    flex-shrink: 0;
-}
-
-.auth-card .form-check-label {
-    padding-left: 0.5rem;
-}
-
-.auth-card .form-check-label::before,
-.auth-card .form-check-label::after {
-    display: none;
-    /* Hide custom checkbox styles on this form */
-}
-
-.auth-card .form-control {
-    height: 50px;
-    border-radius: var(--border-radius);
-    border: 1px solid var(--border-color);
-    padding: 0.75rem 1rem;
-    transition: all var(--transition-fast);
-}
-
-.auth-card .form-control:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.25rem rgba(0, 95, 115, 0.25);
-}
-
-.auth-card .btn-primary {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-    padding: 0.8rem;
-    font-weight: 600;
-    border-radius: var(--border-radius);
-    transition: all var(--transition-fast);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.auth-card .btn-primary:hover {
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
-    color: var(--primary-color);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.auth-links {
-    margin-top: 1.5rem;
-    font-size: 0.9rem;
-    text-align: center;
 }
 
 /* 9. Thông báo (Toast Notification) */

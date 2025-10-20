@@ -3,90 +3,68 @@
 @section('title', $title ?? $post->tieu_de ?? 'Chi tiết bài viết')
 
 @section('content')
-<div class="container py-5">
-    <div class="row gx-lg-5">
-        <!-- Main Article Content -->
-        <div class="col-lg-8">
-            <article class="article-detail">
-                <header class="article-header mb-4">
-                    <!-- Breadcrumbs -->
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{ url('/') }}">Trang chủ</a></li>
-                            <li class="breadcrumb-item"><a href="{{ route('blog.index') }}">Blog</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">
-                                {{ \Illuminate\Support\Str::limit($post->tieu_de, 50, '...') }}
-                            </li>
-                        </ol>
-                    </nav>
-                    
-                    <h1 class="article-title display-5">{{ $post->tieu_de }}</h1>
-                    
-                    <div class="article-meta text-muted small">
-                        <span>Bởi <strong>{{ $post->tac_gia ?? 'Admin' }}</strong></span>
-                        <span class="mx-2">&bull;</span>
-                        <span>Ngày đăng: {{ \Carbon\Carbon::parse($post->ngay_dang ?? now())->format('d/m/Y') }}</span>
-                    </div>
-                </header>
 
-                @if (!empty($post->hinh_anh))
-                <figure class="article-featured-image mb-4">
-                    <img src="{{ $post->hinh_anh }}" alt="{{ $post->tieu_de }}">
-                </figure>
+<body class="blog-page">
+    <link rel="stylesheet" href="{{ asset('css/auth.forgot.css') }}">
+
+    <div class="container-narrow">
+        <div class="post-wrap">
+
+            {{-- Breadcrumbs --}}
+            <nav class="breadcrumbs">
+                <a href="{{ route('home') }}">Trang chủ</a> /
+                <a href="{{ route('blog.index') }}">Blog</a> /
+                {{ $post->title }}
+            </nav>
+
+            {{-- Tiêu đề --}}
+            <h1 class="post-heading">{{ $post->title }}</h1>
+
+            {{-- Meta --}}
+            <div class="post-info">
+                <span>Bởi {{ $post->author->name ?? 'Admin' }}</span>
+                <span>Ngày đăng: {{ optional($post->published_at)->format('d/m/Y') }}</span>
+                @if(!empty($post->reading_time))
+                <span>{{ $post->reading_time }} phút đọc</span>
                 @endif
+            </div>
 
-                <div class="article-content">
-                    {!! $post->noi_dung !!}
-                </div>
-                
-                <hr class="my-5">
+            {{-- Ảnh hero --}}
+            @if(!empty($post->image_url))
+            <div class="post-hero">
+                <img src="{{ $post->image_url }}" alt="{{ $post->title }}">
+            </div>
+            @endif
 
-                <!-- Share Buttons -->
-                <div class="share-buttons text-center">
-                    <h5 class="mb-3">Chia sẻ bài viết này</h5>
-                    <a href="#" class="btn btn-social-icon btn-facebook" aria-label="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="btn btn-social-icon btn-twitter" aria-label="Share on Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="btn btn-social-icon btn-pinterest" aria-label="Share on Pinterest"><i class="fab fa-pinterest"></i></a>
-                    <a href="#" class="btn btn-social-icon btn-linkedin" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-
-                <!-- Comments Section (Placeholder) -->
-                <div class="comments-section mt-5">
-                    <h3 class="mb-4">Bình luận</h3>
-                    <div class="card">
-                        <div class="card-body">
-                           <p class="text-muted">Tính năng bình luận đang được phát triển. Vui lòng quay lại sau.</p>
-                        </div>
-                    </div>
-                </div>
+            {{-- Nội dung bài viết --}}
+            <article class="prose">
+                {!! $post->content_html ?? nl2br(e($post->content ?? '')) !!}
             </article>
-        </div>
 
-        <!-- Sidebar -->
-        <div class="col-lg-4">
-             <aside class="sidebar-sticky">
-                <!-- Related Posts Widget -->
-                @if ($relatedPosts && (is_object($relatedPosts) || is_array($relatedPosts)) && (is_object($relatedPosts) ? $relatedPosts->count() > 0 : count($relatedPosts) > 0))
-                <div class="sidebar-widget p-4 animated-item">
-                    <h5 class="widget-title">Bài viết liên quan</h5>
-                    <ul class="latest-posts-modern list-unstyled">
-                       @foreach ($relatedPosts as $related)
-                        <li class="latest-post-item">
-                            <a href="{{ route('blog.show', $related->bai_viet_id) }}">
-                                <img src="{{ $related->hinh_anh ?: 'https://placehold.co/100x100/dee2e6/6c757d?text=Thumb' }}" 
-                                     alt="{{ $related->tieu_de }}">
-                                <div class="post-info">
-                                    <span class="post-title">{{ $related->tieu_de }}</span>
-                                    <span class="post-date">{{ \Carbon\Carbon::parse($related->ngay_dang ?? now())->format('d/m/Y') }}</span>
-                                </div>
-                            </a>
-                        </li>
-                        @endforeach
-                    </ul>
-                </div>
-                @endif
-            </aside>
+            {{-- Chia sẻ --}}
+            <div class="share-row">Chia sẻ bài viết này</div>
+            @php
+            $shareUrl = urlencode(request()->fullUrl());
+            $shareText = urlencode($post->title);
+            @endphp
+            <div class="share-buttons">
+                <a class="btn-circle" target="_blank"
+                    href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" aria-label="Chia sẻ Facebook">f</a>
+                <a class="btn-circle" target="_blank"
+                    href="https://twitter.com/intent/tweet?url={{ $shareUrl }}&text={{ $shareText }}" aria-label="Chia sẻ X">x</a>
+                <a class="btn-circle" target="_blank"
+                    href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}" aria-label="Chia sẻ LinkedIn">in</a>
+                <a class="btn-circle" href="#comments" aria-label="Đi đến bình luận">→</a>
+            </div>
+
+            {{-- Bình luận (placeholder) --}}
+            <form action="{{ route('blog.comment') }}" method="POST">
+                @csrf
+                <input type="hidden" name="bai_viet_id" value="{{ $post->id }}">
+                <textarea name="noi_dung" rows="4" required class="form-control" placeholder="Viết bình luận..."></textarea>
+                <button type="submit" class="btn btn-primary mt-2">Gửi bình luận</button>
+            </form>
         </div>
     </div>
-</div>
+</body>
 @endsection

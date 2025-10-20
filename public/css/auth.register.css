@@ -1,0 +1,125 @@
+body.auth-register {
+    --auth-accent: var(--accent-color);
+    --auth-primary: var(--primary-color);
+    --auth-bg-start: #f6f9fc;
+    --auth-bg-end: #eef3f8;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 10% -10%, var(--auth-bg-start), transparent 60%),
+        radial-gradient(1200px 600px at 110% 10%, var(--auth-bg-end), transparent 60%),
+        var(--background-color);
+}
+
+body.auth-register .main-content,
+body.auth-register #app {
+    padding-top: 50px;
+}
+
+body.auth-register .auth-wrapper {
+    padding: 3rem 1rem;
+}
+
+/* Wider card for multi-column name/phone rows */
+body.auth-register .auth-card {
+    max-width: 720px;
+    padding: 2.25rem;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .06);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, .08);
+}
+
+body.auth-register .auth-card-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+body.auth-register .form-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+body.auth-register .auth-card .form-control {
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+body.auth-register .auth-card .form-control:focus {
+    border-color: var(--auth-accent);
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, .18);
+    transform: translateY(-1px);
+}
+
+body.auth-register .password-meter {
+    height: 6px;
+    border-radius: 6px;
+    background: #edf0f3;
+    overflow: hidden;
+    margin-top: .5rem;
+}
+
+body.auth-register .password-meter .bar {
+    height: 100%;
+    width: 25%;
+    background: linear-gradient(90deg, #ff7675, #fdcb6e, #55efc4);
+    transition: width .25s ease;
+}
+
+body.auth-register .form-check-terms {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .25rem;
+}
+
+body.auth-register .form-check-terms .form-check-input {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+}
+
+/* CTA button (Create account) */
+body.auth-register .btn-primary {
+    height: 50px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--auth-primary), var(--auth-accent));
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: .3px;
+    transition: transform .15s ease, box-shadow .2s ease;
+}
+
+body.auth-register .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .12);
+}
+
+/* helper text */
+body.auth-register .form-text {
+    color: var(--secondary-color);
+    font-size: .9rem;
+}
+
+@media (max-width: 768px) {
+    body.auth-register .auth-card {
+        max-width: 560px;
+    }
+
+    body.auth-register .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    body.auth-register .auth-card {
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+
+    body.auth-register .auth-card-title {
+        font-size: 1.7rem;
+    }
+}
