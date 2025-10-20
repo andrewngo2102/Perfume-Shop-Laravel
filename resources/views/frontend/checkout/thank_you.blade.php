@@ -6,10 +6,13 @@
 <!-- Canvas cho hiệu ứng pháo hoa -->
 <canvas id="fireworks-canvas"></canvas>
 
-<div class="thank-you-page">
-    <div class="container">
-        @if (!$order)
-            <div class="thank-you-card error-card">
+<body>
+    <link rel="stylesheet" href="{{ asset('css/checkout.css') }}">
+
+    <section class="thank-you-page d-flex align-items-center">
+        <div class="container">
+            @if (!$order)
+            <div class="thank-you-card error-card text-center">
                 <div class="thank-you-header">
                     <div class="icon-wrapper error">
                         <i class="fas fa-exclamation-triangle"></i>
@@ -23,7 +26,7 @@
                     </a>
                 </div>
             </div>
-        @else
+            @else
             <div class="thank-you-card">
                 <div class="thank-you-header">
                     <div class="icon-wrapper success">
@@ -56,21 +59,21 @@
                         <p>
                             <strong>Người nhận:</strong> {{ $order->address?->ho_ten_nguoi_nhan ?? $order->user?->ho_ten ?? 'Chưa có thông tin' }}<br>
                             <strong>Điện thoại:</strong> {{ $order->address?->so_dien_thoai_nguoi_nhan ?? 'Chưa có thông tin' }}<br>
-                            <strong>Địa chỉ:</strong> 
+                            <strong>Địa chỉ:</strong>
                             @php
-                                $addressParts = [];
-                                if ($order->address) {
-                                    if ($order->address->dia_chi_cu_the) $addressParts[] = $order->address->dia_chi_cu_the;
-                                    if ($order->address->phuong_xa) $addressParts[] = $order->address->phuong_xa;
-                                    if ($order->address->quan_huyen) $addressParts[] = $order->address->quan_huyen;
-                                    if ($order->address->tinh_thanh) $addressParts[] = $order->address->tinh_thanh;
-                                }
-                                $fullAddress = !empty($addressParts) ? implode(', ', $addressParts) : 'Chưa có thông tin';
+                            $addressParts = [];
+                            if ($order->address) {
+                            if ($order->address->dia_chi_cu_the) $addressParts[] = $order->address->dia_chi_cu_the;
+                            if ($order->address->phuong_xa) $addressParts[] = $order->address->phuong_xa;
+                            if ($order->address->quan_huyen) $addressParts[] = $order->address->quan_huyen;
+                            if ($order->address->tinh_thanh) $addressParts[] = $order->address->tinh_thanh;
+                            }
+                            $fullAddress = !empty($addressParts) ? implode(', ', $addressParts) : 'Chưa có thông tin';
                             @endphp
                             {{ $fullAddress }}
                         </p>
                         @if (!empty($order->ghi_chu))
-                            <p class="note"><strong>Ghi chú:</strong> {{ $order->ghi_chu }}</p>
+                        <p class="note"><strong>Ghi chú:</strong> {{ $order->ghi_chu }}</p>
                         @endif
                     </div>
 
@@ -87,10 +90,10 @@
                                 <td class="text-end">{{ number_format($order->phi_van_chuyen ?? 0, 0, ',', '.') }}₫</td>
                             </tr>
                             @if (!empty($order->giam_gia))
-                                <tr>
-                                    <td>Giảm giá:</td>
-                                    <td class="text-end discount">-{{ number_format($order->giam_gia, 0, ',', '.') }}₫</td>
-                                </tr>
+                            <tr>
+                                <td>Giảm giá:</td>
+                                <td class="text-end discount">-{{ number_format($order->giam_gia, 0, ',', '.') }}₫</td>
+                            </tr>
                             @endif
                             <tr class="grand-total">
                                 <td><strong>Tổng cộng:</strong></td>
@@ -114,33 +117,33 @@
                             </thead>
                             <tbody>
                                 @forelse ($order->items as $item)
-                                    @if($item->variant && $item->variant->product)
-                                        <tr>
-                                            <td style="width: 80px;">
-                                                @php
-                                                    $mainImage = $item->variant->product->images->first();
-                                                    if ($mainImage && $mainImage->duong_dan_anh) {
-                                                        $imageUrl = url('uploads/products/' . $mainImage->duong_dan_anh);
-                                                    } else {
-                                                        $imageUrl = 'https://placehold.co/80x80/f8f9fa/212529?text=Image';
-                                                    }
-                                                @endphp
-                                                <img src="{{ $imageUrl }}"
-                                                     alt="{{ $item->variant->product->ten_san_pham }}"
-                                                     class="img-fluid rounded">
-                                            </td>
-                                            <td>
-                                                <span class="product-name">{{ $item->variant->product->ten_san_pham }}</span>
-                                                <small class="product-variant d-block text-muted">({{ $item->variant->dung_tich ?? 'N/A' }})</small>
-                                            </td>
-                                            <td class="text-center">{{ $item->so_luong }}</td>
-                                            <td class="text-end"><strong>{{ number_format($item->don_gia * $item->so_luong, 0, ',', '.') }}₫</strong></td>
-                                        </tr>
-                                    @endif
+                                @if($item->variant && $item->variant->product)
+                                <tr>
+                                    <td style="width: 80px;">
+                                        @php
+                                        $mainImage = $item->variant->product->images->first();
+                                        if ($mainImage && $mainImage->duong_dan_anh) {
+                                        $imageUrl = url('uploads/products/' . $mainImage->duong_dan_anh);
+                                        } else {
+                                        $imageUrl = 'https://placehold.co/80x80/f8f9fa/212529?text=Image';
+                                        }
+                                        @endphp
+                                        <img src="{{ $imageUrl }}"
+                                            alt="{{ $item->variant->product->ten_san_pham }}"
+                                            class="img-fluid rounded">
+                                    </td>
+                                    <td>
+                                        <span class="product-name">{{ $item->variant->product->ten_san_pham }}</span>
+                                        <small class="product-variant d-block text-muted">({{ $item->variant->dung_tich ?? 'N/A' }})</small>
+                                    </td>
+                                    <td class="text-center">{{ $item->so_luong }}</td>
+                                    <td class="text-end"><strong>{{ number_format($item->don_gia * $item->so_luong, 0, ',', '.') }}₫</strong></td>
+                                </tr>
+                                @endif
                                 @empty
-                                    <tr>
-                                        <td colspan="4" class="text-center">Không có sản phẩm nào trong đơn hàng.</td>
-                                    </tr>
+                                <tr>
+                                    <td colspan="4" class="text-center">Không có sản phẩm nào trong đơn hàng.</td>
+                                </tr>
                                 @endforelse
                             </tbody>
                         </table>
@@ -157,7 +160,8 @@
                     </a>
                 </div>
             </div>
-        @endif
-    </div>
-</div>
+            @endif
+        </div>
+    </section>
+</body>
 @endsection
