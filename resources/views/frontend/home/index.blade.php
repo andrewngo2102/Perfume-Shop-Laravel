@@ -103,7 +103,7 @@
 </section>
 
 <!-- 5. Thương hiệu nổi bật -->
-<section class="brands-section py-5 mb-5" style="background-color: var(--surface-color);">
+<section class="brands-section py-5 mb-5" style="background-color: var(--color-surface);">
     <div class="container">
         <h2 class="section-title text-center">Thương hiệu nổi bật</h2>
         @if($brands && (is_object($brands) || is_array($brands)) && (is_object($brands) ? $brands->count() > 0 : count($brands) > 0))

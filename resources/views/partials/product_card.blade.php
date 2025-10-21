@@ -109,8 +109,10 @@
     }
 @endphp
 
+<link rel="stylesheet" href="{{ asset('css/product-card.css') }}">
+
 <div class="product-card {{ isset($smallImage) && $smallImage ? 'small-image' : '' }}">
-    <div class="product-image">
+    <div class="product-image {{ isset($smallImage) && $smallImage ? 'small-image' : '' }}">
         <!-- Liên kết chính bao quanh hình ảnh -->
         <a href="{{ $productUrl }}">
             <img src="{{ $imageUrl }}" alt="{{ $productName }}" class="{{ isset($smallImage) && $smallImage ? 'small-image-img' : '' }}">

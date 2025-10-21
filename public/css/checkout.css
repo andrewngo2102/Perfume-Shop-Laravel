@@ -79,7 +79,7 @@
 }
 
 .checkout-card .card-header i {
-    color: var(--primary-color);
+    color: var(--color-primary);
     font-size: 1.1rem;
 }
 
@@ -115,7 +115,7 @@
 .checkout-card .form-control:focus,
 .checkout-card .form-select:focus,
 .checkout-card textarea:focus {
-    border-color: var(--primary-color);
+    border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
     background: #ffffff;
 }
@@ -137,7 +137,7 @@
 }
 
 .checkout-card .form-check:hover {
-    border-color: var(--primary-color);
+    border-color: var(--color-primary);
     background: #eff6ff;
 }
 
@@ -167,8 +167,8 @@
 }
 
 .checkout-card .form-check-input:checked {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 .checkout-card .form-check-input:focus {
@@ -181,7 +181,7 @@
 }
 
 .checkout-card .form-check .badge {
-    background-color: var(--primary-color) !important;
+    background-color: var(--color-primary) !important;
     color: white !important;
     font-size: 0.9rem;
     font-weight: 600;

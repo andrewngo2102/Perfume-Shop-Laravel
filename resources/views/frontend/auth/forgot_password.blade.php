@@ -10,7 +10,7 @@
             <div class="col-lg-5 col-md-7">
                 <div class="auth-card">
                     <div class="text-center mb-4">
-                        <h1 class="h3 mb-2 fw-bold text-primary">Quên Mật Khẩu</h1>
+                        <h1 class="h3 mb-2 fw-bold">Quên Mật Khẩu</h1>
                         <p class="text-muted">Nhập email của bạn để nhận liên kết đặt lại mật khẩu.</p>
                     </div>
 

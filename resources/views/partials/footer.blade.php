@@ -4,7 +4,7 @@
         <!-- Cột 1: Logo + mô tả ngắn -->
         <div class="footer-column about">
             <a href="{{ url('/') }}" class="logo d-flex align-items-center mb-3">
-                <i class="fas fa-spray-can me-2 text-primary"></i>
+                <i class="fas fa-spray-can me-2"></i>
                 <span class="h5 mb-0">PerfumeShop</span>
             </a>
             <p class="footer-text">

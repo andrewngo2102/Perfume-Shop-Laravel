@@ -1,13 +1,9 @@
 /* Page wrapper */
 body.auth-login {
-    --auth-accent: var(--accent-color);
-    --auth-primary: var(--primary-color);
-    --auth-bg-start: #f6f9fc;
-    --auth-bg-end: #eef3f8;
     min-height: 100vh;
-    background: radial-gradient(1200px 600px at 10% -10%, var(--auth-bg-start), transparent 60%),
-        radial-gradient(1200px 600px at 110% 10%, var(--auth-bg-end), transparent 60%),
-        var(--background-color);
+    background: radial-gradient(1200px 600px at 10% -10%, #f6f9fc, transparent 60%),
+        radial-gradient(1200px 600px at 110% 10%, #eef3f8, transparent 60%),
+        var(--color-background);
 }
 
 /* header spacing fix so the card isn't hidden below the header */
@@ -39,12 +35,14 @@ body.auth-login .auth-card-title {
     font-size: 1.9rem;
     font-weight: 700;
     letter-spacing: 0.2px;
+    color: var(--color-primary);
 }
 
 /* Subtitle */
 body.auth-login .auth-card-subtitle {
     margin-top: .25rem;
     font-size: .95rem;
+    color: var(--color-secondary);
 }
 
 /* Inputs with left icons support (optional wrapper .has-icon) */
@@ -59,7 +57,7 @@ body.auth-login .form-group.has-icon svg {
     top: 50%;
     transform: translateY(-50%);
     font-size: 1rem;
-    color: var(--secondary-color);
+    color: var(--color-secondary);
     pointer-events: none;
 }
 
@@ -71,9 +69,9 @@ body.auth-login .form-group.has-icon .form-control {
 body.auth-login .auth-card .form-control {
     height: 48px;
     border-radius: 12px;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--color-border);
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
-    background: #fff;
+    background: var(--color-surface);
 }
 
 body.auth-login .auth-card .form-control:hover {
@@ -81,8 +79,8 @@ body.auth-login .auth-card .form-control:hover {
 }
 
 body.auth-login .auth-card .form-control:focus {
-    border-color: var(--auth-accent);
-    box-shadow: 0 0 0 4px rgba(52, 152, 219, .18);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(185, 151, 91, .18);
     transform: translateY(-1px);
 }
 
@@ -99,9 +97,9 @@ body.auth-login .auth-card .form-text-row {
 body.auth-login .auth-card .btn-primary {
     height: 48px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--auth-primary), var(--auth-accent));
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     border: none;
-    color: #fff;
+    color: var(--color-surface);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -128,6 +126,11 @@ body.auth-login .auth-links {
 
 body.auth-login .auth-links a {
     font-weight: 600;
+    color: var(--color-accent);
+}
+
+body.auth-login .auth-links a:hover {
+    color: var(--color-accent-light);
 }
 
 /* Divider */
@@ -135,7 +138,7 @@ body.auth-login .auth-divider {
     position: relative;
     text-align: center;
     margin: 1.25rem 0 1rem;
-    color: var(--secondary-color);
+    color: var(--color-secondary);
     font-size: .9rem;
 }
 
@@ -146,7 +149,7 @@ body.auth-login .auth-divider::after {
     top: 50%;
     width: 35%;
     height: 1px;
-    background: var(--border-color);
+    background: var(--color-border);
 }
 
 body.auth-login .auth-divider::before {
@@ -160,8 +163,8 @@ body.auth-login .auth-divider::after {
 /* Social buttons (if any) */
 body.auth-login .btn-social {
     width: 100%;
-    border: 1px solid var(--border-color);
-    background: #fff;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
     height: 46px;
     border-radius: 12px;
     display: flex;
@@ -172,14 +175,14 @@ body.auth-login .btn-social {
 }
 
 body.auth-login .btn-social:hover {
-    border-color: var(--auth-accent);
+    border-color: var(--color-accent);
     box-shadow: 0 6px 14px rgba(0, 0, 0, .06);
 }
 
 /* Small helpers */
 body.auth-login .text-muted-sm {
     font-size: .9rem;
-    color: var(--secondary-color);
+    color: var(--color-secondary);
 }
 
 /* Responsive */

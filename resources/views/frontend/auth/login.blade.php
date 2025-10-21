@@ -9,7 +9,7 @@
             <div class="col-lg-5 col-md-7">
                 <div class="auth-card shadow-sm p-4 bg-white rounded">
                     <div class="text-center mb-4">
-                        <h1 class="h3 mb-2 fw-bold text-primary">Đăng Nhập</h1>
+                        <h1 class="h3 mb-2 fw-bold">Đăng Nhập</h1>
                         <p class="text-muted">Chào mừng bạn quay trở lại!</p>
                     </div>
 

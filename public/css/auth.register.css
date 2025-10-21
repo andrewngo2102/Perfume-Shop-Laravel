@@ -1,12 +1,8 @@
 body.auth-register {
-    --auth-accent: var(--accent-color);
-    --auth-primary: var(--primary-color);
-    --auth-bg-start: #f6f9fc;
-    --auth-bg-end: #eef3f8;
     min-height: 100vh;
-    background: radial-gradient(1200px 600px at 10% -10%, var(--auth-bg-start), transparent 60%),
-        radial-gradient(1200px 600px at 110% 10%, var(--auth-bg-end), transparent 60%),
-        var(--background-color);
+    background: radial-gradient(1200px 600px at 10% -10%, #f6f9fc, transparent 60%),
+        radial-gradient(1200px 600px at 110% 10%, #eef3f8, transparent 60%),
+        var(--color-background);
 }
 
 body.auth-register .main-content,
@@ -23,7 +19,7 @@ body.auth-register .auth-card {
     max-width: 720px;
     padding: 2.25rem;
     border-radius: 16px;
-    background: #fff;
+    background: var(--color-surface);
     border: 1px solid rgba(0, 0, 0, .06);
     box-shadow: 0 24px 48px rgba(0, 0, 0, .08);
 }
@@ -32,6 +28,11 @@ body.auth-register .auth-card-title {
     font-size: 2rem;
     font-weight: 800;
     letter-spacing: 0.2px;
+    color: var(--color-primary);
+}
+
+body.auth-register .auth-card-subtitle {
+    color: var(--color-secondary);
 }
 
 body.auth-register .form-row {
@@ -42,13 +43,14 @@ body.auth-register .form-row {
 body.auth-register .auth-card .form-control {
     height: 48px;
     border-radius: 12px;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--color-border);
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+    background: var(--color-surface);
 }
 
 body.auth-register .auth-card .form-control:focus {
-    border-color: var(--auth-accent);
-    box-shadow: 0 0 0 4px rgba(108, 92, 231, .18);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(185, 151, 91, .18);
     transform: translateY(-1px);
 }
 
@@ -63,7 +65,7 @@ body.auth-register .password-meter {
 body.auth-register .password-meter .bar {
     height: 100%;
     width: 25%;
-    background: linear-gradient(90deg, #ff7675, #fdcb6e, #55efc4);
+    background: linear-gradient(90deg, var(--color-error), var(--color-warning), var(--color-success));
     transition: width .25s ease;
 }
 
@@ -78,15 +80,28 @@ body.auth-register .form-check-terms .form-check-input {
     width: 18px;
     height: 18px;
     border-radius: 4px;
+    border: 1px solid var(--color-border);
+}
+
+body.auth-register .form-check-terms label {
+    color: var(--color-secondary);
+}
+
+body.auth-register .form-check-terms a {
+    color: var(--color-accent);
+}
+
+body.auth-register .form-check-terms a:hover {
+    color: var(--color-accent-light);
 }
 
 /* CTA button (Create account) */
 body.auth-register .btn-primary {
     height: 50px;
     border-radius: 12px;
-    background: linear-gradient(135deg, var(--auth-primary), var(--auth-accent));
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     border: none;
-    color: #fff;
+    color: var(--color-surface);
     font-weight: 700;
     letter-spacing: .3px;
     transition: transform .15s ease, box-shadow .2s ease;
@@ -99,8 +114,21 @@ body.auth-register .btn-primary:hover {
 
 /* helper text */
 body.auth-register .form-text {
-    color: var(--secondary-color);
+    color: var(--color-secondary);
     font-size: .9rem;
+}
+
+body.auth-register .auth-links {
+    margin-top: 1rem;
+}
+
+body.auth-register .auth-links a {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+body.auth-register .auth-links a:hover {
+    color: var(--color-accent-light);
 }
 
 @media (max-width: 768px) {

@@ -61,7 +61,7 @@
 
 <style>
     .category-card {
-        background: white;
+        background: var(--color-surface);
         border-radius: 12px;
         padding: 30px 20px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -82,19 +82,20 @@
 
     .category-icon {
         font-size: 3rem;
-        color: #007bff;
+        color: var(--color-accent);
         margin-bottom: 15px;
     }
 
     .category-name {
         font-weight: 600;
-        color: #333;
+        color: var(--color-primary);
         margin-bottom: 10px;
     }
 
     .category-product-count {
         margin: 0;
         font-size: 0.875rem;
+        color: var(--color-secondary);
     }
 </style>
 @endsection

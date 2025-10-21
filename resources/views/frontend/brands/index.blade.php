@@ -76,13 +76,14 @@
 
     .brand-name {
         font-weight: 600;
-        color: #333;
+        color: var(--color-primary);
         margin-bottom: 5px;
     }
 
     .brand-product-count {
         margin: 0;
         font-size: 0.875rem;
+        color: var(--color-secondary);
     }
 </style>
 @endsection

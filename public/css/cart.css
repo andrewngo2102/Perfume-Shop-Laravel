@@ -3,22 +3,22 @@
 }
 
 .cart-page .cart-header {
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: 20px;
     padding: 32px;
-    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
 }
 
 .cart-page .page-title {
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
-    color: #111827;
+    color: var(--color-primary);
 }
 
 .cart-page .page-subtitle {
     font-size: 1rem;
-    color: #6b7280;
+    color: var(--color-secondary);
     margin: 0;
 }
 
@@ -36,17 +36,17 @@
     display: grid;
     grid-template-columns: 96px minmax(0, 1.3fr) minmax(120px, 0.7fr) minmax(140px, 0.9fr) auto;
     gap: 20px;
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: 16px;
     padding: 20px;
     align-items: center;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .cart-item-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.08);
 }
 
 .cart-item-image .item-thumbnail {
@@ -65,19 +65,20 @@
 .cart-item-details .item-name {
     font-weight: 600;
     font-size: 1rem;
-    color: #111827;
+    color: var(--color-primary);
     text-decoration: none;
     display: block;
     margin-bottom: 4px;
+    transition: color var(--transition-fast);
 }
 
 .cart-item-details .item-name:hover {
-    color: #2563eb;
+    color: var(--color-accent);
 }
 
 .cart-item-details .item-meta {
     font-size: 0.9rem;
-    color: #6b7280;
+    color: var(--color-secondary);
     margin-bottom: 0;
 }
 
@@ -85,7 +86,7 @@
 .cart-item-total {
     font-weight: 600;
     font-size: 1rem;
-    color: #111827;
+    color: var(--color-primary);
 }
 
 .cart-item-total {
@@ -107,10 +108,10 @@
 .quantity-stepper {
     display: inline-flex;
     align-items: center;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--color-border);
     border-radius: 999px;
     overflow: hidden;
-    background: #f9fafb;
+    background: var(--color-background);
 }
 
 .quantity-stepper .btn-quantity {
@@ -120,14 +121,14 @@
     background: transparent;
     font-size: 1.1rem;
     font-weight: 600;
-    color: #374151;
+    color: var(--color-secondary);
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .quantity-stepper .btn-quantity:hover {
-    background: #2563eb;
-    color: #ffffff;
+    background: var(--color-accent);
+    color: var(--color-surface);
 }
 
 .quantity-stepper .quantity-input {
@@ -136,7 +137,7 @@
     text-align: center;
     font-weight: 600;
     background: transparent;
-    color: #111827;
+    color: var(--color-primary);
 }
 
 .quantity-stepper .quantity-input:focus {
@@ -148,17 +149,17 @@
     height: 38px;
     border-radius: 50%;
     border: none;
-    background: #f3f4f6;
-    color: #9ca3af;
+    background: var(--color-background);
+    color: var(--color-secondary);
     display: grid;
     place-items: center;
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .cart-item-remove .btn-remove:hover {
     background: #fee2e2;
-    color: #dc2626;
+    color: var(--color-error);
 }
 
 .cart-summary-wrapper {
@@ -171,11 +172,11 @@
 }
 
 .cart-summary-card {
-    background: #0f172a;
-    color: #f9fafb;
+    background: var(--color-primary);
+    color: var(--color-background);
     padding: 28px;
     border-radius: 20px;
-    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
 }
 
 .cart-summary-card .summary-title {
@@ -192,7 +193,7 @@
 }
 
 .summary-row .label {
-    color: rgba(249, 250, 251, 0.65);
+    color: rgba(250, 250, 250, 0.65);
 }
 
 .summary-row .value {
@@ -201,11 +202,11 @@
 }
 
 .summary-row.discount {
-    color: #38bdf8;
+    color: var(--color-success);
 }
 
 .summary-row .value.discount {
-    color: #38bdf8;
+    color: var(--color-success);
 }
 
 .summary-divider {
@@ -218,46 +219,46 @@
 }
 
 .btn-checkout {
-    background: linear-gradient(135deg, #22c55e, #16a34a);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--color-success), #16a34a);
+    color: var(--color-surface);
     font-weight: 600;
     padding: 14px 18px;
     border-radius: 12px;
     border: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
 }
 
 .btn-checkout:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(34, 197, 94, 0.25);
-    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(46, 125, 50, 0.25);
+    color: var(--color-surface);
 }
 
 .coupon-card {
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: 18px;
     padding: 24px;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
 }
 
 .coupon-card .coupon-title {
     font-size: 1.05rem;
     font-weight: 600;
     margin-bottom: 0.5rem;
-    color: #111827;
+    color: var(--color-primary);
 }
 
 .coupon-card .coupon-description {
     font-size: 0.9rem;
-    color: #6b7280;
+    color: var(--color-secondary);
     margin-bottom: 1rem;
 }
 
 .coupon-area .input-group {
-    background: #f9fafb;
+    background: var(--color-background);
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--color-border);
 }
 
 .coupon-area .form-control {
@@ -265,6 +266,7 @@
     background: transparent;
     padding: 12px 16px;
     font-size: 0.95rem;
+    color: var(--color-primary);
 }
 
 .coupon-area .form-control:focus {
@@ -272,16 +274,17 @@
 }
 
 .coupon-area .btn-apply {
-    background: #2563eb;
-    color: #ffffff;
+    background: var(--color-accent);
+    color: var(--color-surface);
     font-weight: 600;
     padding: 12px 20px;
     border: none;
+    transition: background var(--transition-fast);
 }
 
 .coupon-area .btn-apply:hover {
-    background: #1d4ed8;
-    color: #ffffff;
+    background: var(--color-accent-light);
+    color: var(--color-primary);
 }
 
 .coupon-active {
@@ -291,12 +294,12 @@
     gap: 12px;
     padding: 12px 16px;
     border-radius: 12px;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
+    background: rgba(185, 151, 91, 0.1);
+    border: 1px solid var(--color-accent-light);
 }
 
 .coupon-active .code {
-    color: #1d4ed8;
+    color: var(--color-accent);
     font-weight: 700;
     display: block;
 }
@@ -304,29 +307,31 @@
 .btn-remove-coupon {
     background: transparent;
     border: none;
-    color: #dc2626;
+    color: var(--color-error);
     font-weight: 600;
     cursor: pointer;
     padding: 6px 0;
+    transition: opacity var(--transition-fast);
 }
 
 .btn-remove-coupon:hover {
     text-decoration: underline;
+    opacity: 0.8;
 }
 
 .cart-empty-state {
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: 24px;
     padding: 64px 32px;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
 }
 
 .cart-empty-state .empty-icon {
     width: 96px;
     height: 96px;
     border-radius: 50%;
-    background: #eff6ff;
-    color: #2563eb;
+    background: rgba(185, 151, 91, 0.1);
+    color: var(--color-accent);
     display: grid;
     place-items: center;
     font-size: 2.5rem;
@@ -336,12 +341,12 @@
 .cart-empty-state .empty-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--color-primary);
     margin-bottom: 0.75rem;
 }
 
 .cart-empty-state .empty-description {
-    color: #6b7280;
+    color: var(--color-secondary);
     font-size: 1rem;
     margin-bottom: 1.5rem;
 }
@@ -350,6 +355,8 @@
     padding: 12px 28px;
     font-weight: 600;
     border-radius: 12px;
+    background-color: var(--color-accent);
+    color: white;
 }
 
 /* ========== RESPONSIVE ========== */

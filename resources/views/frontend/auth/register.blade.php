@@ -9,7 +9,7 @@
             <div class="d-flex justify-content-center">
                 <div class="auth-card shadow-sm p-4 bg-white rounded">
                     <div class="text-center mb-4">
-                        <h1 class="h3 mb-2 fw-bold text-primary">Tạo Tài Khoản Mới</h1>
+                        <h1 class="h3 mb-2 fw-bold">Tạo Tài Khoản Mới</h1>
                         <p class="text-muted">Nhanh chóng và dễ dàng để bắt đầu mua sắm.</p>
                     </div>
 
@@ -197,7 +197,7 @@
         position: absolute;
         right: 0.75rem;
         cursor: pointer;
-        color: var(--secondary-color, #6c757d);
+        color: var(--color-secondary, #6c757d);
         font-size: 1.1rem;
         user-select: none;
     }

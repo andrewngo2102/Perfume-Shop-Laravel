@@ -16,7 +16,7 @@
             </div>
             <h2 class="empty-title">Giỏ hàng của bạn đang trống</h2>
             <p class="empty-description">Khám phá hàng ngàn mùi hương cao cấp và thêm sản phẩm vào giỏ hàng ngay nhé!</p>
-            <a href="{{ route('products.index') }}" class="btn btn-primary empty-btn">Tiếp tục mua sắm</a>
+            <a href="{{ route('products.index') }}" class="btn empty-btn">Tiếp tục mua sắm</a>
         </div>
         @else
         <div class="cart-header mb-4">
@@ -74,7 +74,7 @@
             <div class="col-lg-4">
                 <div class="cart-summary-wrapper sticky-top">
                     <div class="cart-summary-card">
-                        <h4 class="summary-title">Tóm tắt đơn hàng</h4>
+                        <h4 class="summary-title text-light">Tóm tắt đơn hàng</h4>
                         <div class="summary-row">
                             <span class="label">Tạm tính</span>
                             <span class="value" id="summary-subtotal">{{ number_format($cart['subtotal'], 0, ',', '.') }}₫</span>

@@ -1,19 +1,18 @@
-/* 1. Body Spacing for Fixed Header */
+/* ===== Body & Content Spacing ===== */
 body {
-    padding-top: var(--header-height, 84px);
+    padding-top: var(--header-height);
 }
 
-/* 2. Main Content Spacing */
 .main-content {
     padding-top: 0;
 }
 
-/* 3. Main Header Structure */
+/* ===== Header Structure ===== */
 .app-header {
     position: fixed;
     inset: 0 0 auto 0;
     width: 100%;
-    min-height: var(--header-height, 84px);
+    min-height: var(--header-height);
     background-color: rgba(255, 255, 255, 0.95);
     transition: all var(--transition-medium);
     z-index: 1000;
@@ -22,83 +21,61 @@ body {
     align-items: center;
     padding-block: clamp(0.65rem, 0.6rem + 0.4vw, 1rem);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(44, 62, 80, 0.08);
 }
 
 .app-header .container {
-    height: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: clamp(0.75rem, 1.5vw, 2.5rem);
-    min-width: 0;
 }
 
-/* 4. Scrolled State */
+/* ===== Scrolled State ===== */
 .app-header.scrolled {
-    background-color: var(--primary-color);
+    background-color: var(--color-primary);
     color: white;
     border-bottom-color: transparent;
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
 }
 
-.app-header.scrolled .logo {
+.app-header.scrolled .logo,
+.app-header.scrolled .search-bar .btn-outline-primary,
+.app-header.scrolled .icon-link,
+.app-header.scrolled .header-action-btn,
+.app-header.scrolled .hamburger-menu {
     color: white;
-}
-
-.app-header.scrolled .search-bar .btn-outline-primary {
-    color: #FFF;
 }
 
 .app-header.scrolled .main-nav .nav-link {
     color: rgba(255, 255, 255, 0.9);
 }
 
-.app-header.scrolled .main-nav .nav-link:hover {
-    color: var(--accent-color);
-}
-
-.app-header.scrolled .icon-link {
-    color: white;
-}
-
-.app-header.scrolled .icon-link:hover {
-    color: var(--accent-color);
-}
-
-.app-header.scrolled .header-action-btn {
-    color: white;
-}
-
+.app-header.scrolled .main-nav .nav-link:hover,
+.app-header.scrolled .icon-link:hover,
 .app-header.scrolled .header-action-btn:hover {
-    color: var(--accent-color);
+    color: var(--color-accent);
 }
 
-.app-header.scrolled .hamburger-menu {
-    color: white;
-}
-
-/* 5. Logo */
+/* ===== Logo ===== */
 .app-header .logo {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--primary-color);
-    transition: background-color var(--transition-fast), color var(--transition-fast);
+    color: var(--color-primary);
+    transition: color var(--transition-fast);
     display: flex;
     align-items: center;
 }
 
 .app-header .logo:hover {
-    color: var(--accent-color);
+    color: var(--color-accent);
 }
 
 .app-header .logo i {
     margin-right: 0.5rem;
 }
 
-/* 6. Main Navigation */
+/* ===== Main Navigation ===== */
 .main-nav {
     display: flex;
     align-items: center;
@@ -121,7 +98,7 @@ body {
 }
 
 .main-nav .nav-link {
-    color: var(--text-color);
+    color: var(--color-primary);
     font-weight: 500;
     padding: 10px 15px;
     position: relative;
@@ -136,7 +113,7 @@ body {
     left: 15px;
     right: 15px;
     height: 2px;
-    background-color: var(--accent-color);
+    background-color: var(--color-accent);
     transform: scaleX(0);
     transition: transform var(--transition-fast);
 }
@@ -147,19 +124,13 @@ body {
 }
 
 .main-nav .nav-link:hover {
-    color: var(--accent-color);
+    color: var(--color-accent);
 }
 
-/* 7. Search Bar Styles */
+/* ===== Search Bar ===== */
 .search-bar {
     flex: 1 1 340px;
     max-width: 540px;
-    margin: 0;
-    position: relative;
-    min-width: 0;
-}
-
-.search-bar .d-flex {
     position: relative;
 }
 
@@ -168,46 +139,41 @@ body {
     border-right: none;
     padding: 0.5rem 1rem;
     font-size: 0.9rem;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--color-border);
     transition: all var(--transition-fast);
     height: 42px;
-    flex: 1 1 auto;
-    min-width: 0;
 }
 
 .search-bar .form-control:focus {
-    border-color: #3498db;
-    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
-    border-right: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 0.2rem rgba(185, 151, 91, 0.25);
     outline: none;
 }
 
 .search-bar .btn-outline-primary {
     border-radius: 0 25px 25px 0;
-    border-left: none;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--color-border);
     border-left: none;
     background-color: transparent;
-    color: var(--primary-color);
+    color: var(--color-primary);
     transition: all var(--transition-fast);
     height: 42px;
-    white-space: nowrap;
 }
 
 .search-bar .btn-outline-primary:hover {
-    background-color: #3498db;
-    border-color: #3498db;
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
     color: white;
 }
 
-/* 8. Search Dropdown Styles */
+/* ===== Search Dropdown ===== */
 .search-dropdown {
-    border: 1px solid #bdc3c7;
-    border-radius: 0.375rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
     box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
     animation: fadeInDown 0.2s ease-out;
-    background-color: white;
+    background-color: var(--color-surface);
 }
 
 @keyframes fadeInDown {
@@ -215,7 +181,6 @@ body {
         opacity: 0;
         transform: translateY(-10px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -225,12 +190,12 @@ body {
 .search-result-item {
     transition: all 0.2s ease;
     cursor: pointer;
-    border-bottom: 1px solid #ecf0f1;
+    border-bottom: 1px solid var(--color-border);
     padding: 0.75rem;
 }
 
 .search-result-item:hover {
-    background-color: #ecf0f1 !important;
+    background-color: var(--color-background) !important;
     transform: translateX(5px);
 }
 
@@ -252,35 +217,21 @@ body {
     overflow-y: auto;
 }
 
-/* Loading and No Results Styles */
-#search-loading,
-#search-no-results,
-#search-loading-mobile,
-#search-no-results-mobile {
-    color: #6c757d;
-    font-style: italic;
-}
-
-/* Custom scrollbar for search results */
 .search-results::-webkit-scrollbar {
     width: 6px;
 }
 
 .search-results::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: var(--color-background);
     border-radius: 3px;
 }
 
 .search-results::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
+    background: var(--color-secondary);
     border-radius: 3px;
 }
 
-.search-results::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
-}
-
-/* 9. Header Icons/Actions */
+/* ===== Header Icons ===== */
 .header-icons {
     display: flex;
     align-items: center;
@@ -293,24 +244,22 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-color);
-    transition: color var(--transition-fast);
-    text-decoration: none;
+    color: var(--color-primary);
+    transition: all var(--transition-fast);
     width: 40px;
     height: 40px;
-    border-radius: 999px;
+    border-radius: 50%;
 }
 
 .icon-link:hover {
-    color: var(--primary-color);
-    background-color: rgba(52, 152, 219, 0.12);
+    color: var(--color-accent);
+    background-color: rgba(185, 151, 91, 0.1);
 }
 
 .icon-link .modern-icon {
     font-size: 1.3rem;
 }
 
-/* Cart Badge */
 .modern-badge,
 #cart-count-badge {
     font-size: 0.65rem;
@@ -327,7 +276,6 @@ body {
     transform: translate(30%, -30%);
 }
 
-/* Header Action Buttons */
 .header-action-btn {
     position: relative;
     display: flex;
@@ -335,17 +283,16 @@ body {
     justify-content: center;
     width: 40px;
     height: 40px;
-    color: var(--text-color);
+    color: var(--color-primary);
     background-color: transparent;
     border: none;
     border-radius: 50%;
-    cursor: pointer;
     transition: all var(--transition-fast);
 }
 
 .header-action-btn:hover {
-    background-color: #f0f0f0;
-    color: var(--primary-color);
+    background-color: rgba(185, 151, 91, 0.1);
+    color: var(--color-accent);
 }
 
 .header-action-btn i {
@@ -356,7 +303,7 @@ body {
     position: absolute;
     top: 0;
     right: 0;
-    background-color: var(--error-color);
+    background-color: var(--color-error);
     color: white;
     border-radius: 50%;
     width: 20px;
@@ -367,45 +314,43 @@ body {
     align-items: center;
     justify-content: center;
     transform: translate(30%, -30%);
-    border: 2px solid var(--surface-color);
+    border: 2px solid var(--color-surface);
 }
 
-/* 10. Hamburger Menu (Mobile) */
+/* ===== Hamburger Menu ===== */
 .hamburger-menu {
     background: transparent;
     border: none;
-    color: var(--text-color);
+    color: var(--color-primary);
     font-size: 1.5rem;
     padding: 0.5rem;
-    cursor: pointer;
-    transition: background-color var(--transition-fast), color var(--transition-fast);
+    transition: all var(--transition-fast);
     display: flex;
     align-items: center;
     justify-content: center;
     width: 40px;
     height: 40px;
-    border-radius: 999px;
+    border-radius: 50%;
 }
 
 .hamburger-menu:hover {
-    color: var(--primary-color);
-    background-color: rgba(52, 152, 219, 0.12);
+    color: var(--color-accent);
+    background-color: rgba(185, 151, 91, 0.1);
 }
 
-/* 11. Mobile Navigation */
+/* ===== Mobile Navigation ===== */
 .mobile-nav {
-    background: var(--surface-color);
+    background: var(--color-surface);
     position: fixed;
-    top: var(--header-height, 84px);
+    top: var(--header-height);
     left: 0;
     width: 100%;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    max-height: calc(100vh - var(--header-height, 84px));
+    box-shadow: var(--box-shadow);
+    max-height: calc(100vh - var(--header-height));
     overflow-y: auto;
     z-index: 999;
 }
 
-/* Bootstrap collapse states */
 .mobile-nav.collapse {
     display: none;
 }
@@ -421,7 +366,7 @@ body {
 }
 
 .mobile-nav ul {
-    list-style: none;
+    list-style: none !important;
     padding: 0;
     margin: 0;
 }
@@ -430,68 +375,53 @@ body {
     margin: 0;
 }
 
+.mobile-nav li::before,
+.mobile-nav li::marker {
+    display: none !important;
+    content: none !important;
+}
+
 .mobile-nav .nav-link {
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--border-color);
-    color: var(--text-color);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-primary);
     transition: all var(--transition-fast);
     display: block;
-    text-decoration: none;
 }
 
 .mobile-nav .nav-link:hover,
 .mobile-nav .nav-link.active {
-    background-color: #f8f9fa;
-    color: var(--primary-color);
+    background-color: var(--color-background);
+    color: var(--color-accent);
     padding-left: 1.5rem;
 }
 
-/* Mobile Search Bar */
+/* ===== Mobile Search ===== */
 .search-bar-mobile {
     padding: 1rem;
     position: relative;
 }
 
-.search-bar-mobile .d-flex {
-    position: relative;
-    gap: 0.5rem;
-}
-
 .search-bar-mobile .form-control {
     border-radius: 25px 0 0 25px;
+    border: 1px solid var(--color-border);
     border-right: none;
-    border: 1px solid var(--border-color);
     height: 42px;
-    flex: 1 1 auto;
-    min-width: 0;
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.search-bar-mobile .form-control:focus {
-    border-color: #007bff;
-    border-right: none;
-    outline: none;
+    flex: 1;
 }
 
 .search-bar-mobile .btn-outline-primary {
     border-radius: 0 25px 25px 0;
-    border-left: none;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--color-border);
     border-left: none;
     height: 42px;
-    white-space: nowrap;
 }
 
-/* 12. Responsive Adjustments */
+/* ===== Responsive ===== */
 @media (max-width: 1200px) {
     .search-bar {
         flex-basis: 320px;
         max-width: 480px;
-    }
-
-    .app-header .container {
-        gap: 1.25rem;
     }
 }
 
@@ -500,28 +430,17 @@ body {
         --header-height: var(--header-height-tablet);
     }
 
-    /* Hide desktop navigation on tablet and mobile */
-    .main-nav {
-        display: none !important;
-    }
-
-    /* Hide desktop search bar on tablet and mobile */
+    .main-nav,
     .search-bar {
         display: none !important;
     }
 
-    /* Show hamburger menu */
     .hamburger-menu {
         display: block;
     }
 
-    /* Adjust header icons spacing */
     .header-icons {
         gap: 0.35rem;
-    }
-
-    .app-header .container {
-        gap: 0.75rem;
     }
 
     .app-header {
@@ -530,13 +449,7 @@ body {
 }
 
 @media (min-width: 992px) {
-
-    /* Hide hamburger menu on desktop */
-    .hamburger-menu {
-        display: none;
-    }
-
-    /* Hide mobile nav on desktop */
+    .hamburger-menu,
     .mobile-nav {
         display: none !important;
     }
@@ -555,22 +468,8 @@ body {
         font-size: 1.25rem;
     }
 
-    .app-header .container {
-        gap: 0.6rem;
-    }
-
     .header-icons {
         gap: 0.25rem;
-    }
-
-    .search-dropdown {
-        max-height: 300px;
-    }
-
-    /* Ensure icons are visible */
-    .icon-link,
-    .header-action-btn {
-        display: flex;
     }
 }
 
@@ -599,90 +498,23 @@ body {
     }
 }
 
-/* 13. Focus styles for accessibility */
-.search-bar .form-control:focus,
-.search-bar-mobile .form-control:focus {
-    outline: none;
-}
-
+/* ===== Accessibility ===== */
 .header-action-btn:focus,
 .hamburger-menu:focus,
 .icon-link:focus {
-    outline: 2px solid var(--accent-color);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
 }
 
 .main-nav .nav-link:focus {
-    outline: 2px solid var(--accent-color);
+    outline: 2px solid var(--color-accent);
     outline-offset: -2px;
 }
 
-/* 14. Sticky Adjustments */
+/* ===== Sticky Elements ===== */
 .filter-sidebar,
 .cart-summary,
 .order-summary-card,
 .sidebar-sticky {
-    top: calc(var(--header-height, 84px) + 16px);
-}
-
-@media (max-width: 768px) {
-
-    .filter-sidebar,
-    .cart-summary,
-    .order-summary-card,
-    .sidebar-sticky {
-        top: calc(70px + 16px);
-    }
-}
-
-/* 15. Additional Mobile Fixes */
-@media (max-width: 991px) {
-    .app-header .container {
-        max-width: 100%;
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-
-    .app-header .logo {
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-
-    .search-bar-mobile {
-        width: 100%;
-    }
-
-    .search-bar-mobile .form-control {
-        width: 100%;
-    }
-}
-
-@media (max-width: 576px) {
-    .app-header .container {
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
-    }
-
-    .app-header .logo span {
-        display: inline-block;
-    }
-}
-
-/* 16. Fix for icon alignment */
-.header-icons .icon-link,
-.header-icons .header-action-btn {
-    flex-shrink: 0;
-}
-
-/* 17. Ensure mobile nav items don't have bullet points */
-.mobile-nav ul,
-.mobile-nav ul li {
-    list-style: none !important;
-    list-style-type: none !important;
-}
-
-.mobile-nav ul li::before,
-.mobile-nav ul li::marker {
-    display: none !important;
-    content: none !important;
+    top: calc(var(--header-height) + 16px);
 }
