@@ -28,10 +28,6 @@
     transition: transform var(--transition-medium);
 }
 
-.product-card:hover .product-image img {
-    transform: scale(1.05);
-}
-
 .product-image.small-image img,
 .product-image img.small-image-img {
     aspect-ratio: 1 / 1;
@@ -157,9 +153,8 @@
 
 .btn-add-to-cart {
     width: 100%;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    background: var(--color-accent);
     color: var(--color-surface);
-    border: 2px solid transparent;
     padding: 0.75rem;
     border-radius: var(--border-radius);
     font-weight: 600;
@@ -200,9 +195,8 @@
 }
 
 .btn-add-to-cart:hover {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-primary);
+    background: var(--color-accent-light);
+    color: white;
 }
 
 /* Responsive */

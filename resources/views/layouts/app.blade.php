@@ -38,6 +38,7 @@
         </ul>
     </nav>
     @endif
+
     <!-- Vùng chứa cho các thông báo toast -->
     <div id="toast-container"></div>
 
@@ -107,73 +108,6 @@
                     if (document.getElementById('fireworks-canvas')) {
                         this.initThankYouPage();
                     }
-                },
-
-                initSwiperSliders() {
-                    if (typeof Swiper === 'undefined') return;
-                    const createContinuousSlider = (selector, options = {}) => {
-                        if (document.querySelector(selector)) {
-                            new Swiper(selector, {
-                                loop: true,
-                                speed: 6000,
-                                autoplay: {
-                                    delay: 1,
-                                    disableOnInteraction: false,
-                                    pauseOnMouseEnter: true
-                                },
-                                allowTouchMove: false,
-                                centeredSlides: true, // Thêm để căn giữa banner
-                                ...options,
-                            });
-                        }
-                    };
-                    createContinuousSlider('.hero-slider', {
-                        slidesPerView: 'auto',
-                        spaceBetween: 30
-                    });
-                    createContinuousSlider('.brand-slider', {
-                        slidesPerView: 'auto',
-                        spaceBetween: 60,
-                        allowTouchMove: true,
-                        centeredSlides: false,
-                        breakpoints: {
-                            576: {
-                                slidesPerView: 3
-                            },
-                            768: {
-                                slidesPerView: 4
-                            },
-                            992: {
-                                slidesPerView: 5
-                            },
-                            1200: {
-                                slidesPerView: 6
-                            }
-                        }
-                    });
-                    const productSliderOptions = {
-                        spaceBetween: 24,
-                        allowTouchMove: true,
-                        centeredSlides: false,
-                        breakpoints: {
-                            320: {
-                                slidesPerView: 1.5,
-                                spaceBetween: 16
-                            },
-                            576: {
-                                slidesPerView: 2.5,
-                                spaceBetween: 16
-                            },
-                            992: {
-                                slidesPerView: 3.5
-                            },
-                            1200: {
-                                slidesPerView: 4.5
-                            }
-                        }
-                    };
-                    createContinuousSlider('.product-slider', productSliderOptions);
-                    createContinuousSlider('.sale-product-slider', productSliderOptions);
                 },
 
                 handleHeaderScroll() {

@@ -3,8 +3,9 @@
 @section('title', 'Trang chủ')
 
 @section('content')
+<link rel="stylesheet" href="{{ asset('css/home.css') }}">
 
-<!-- 1. Banner Slider -->
+{{-- 1. Banner Slider --}}
 <section class="hero-section parallax-hero mb-5">
     @if($banners && (is_object($banners) || is_array($banners)) && (is_object($banners) ? $banners->count() > 0 : count($banners) > 0))
     <div class="swiper hero-slider">
@@ -24,9 +25,9 @@
     <div id="particles-hero" class="particles-container"></div>
 </section>
 
-<!-- 2. Danh mục nổi bật -->
+{{-- 2. Danh mục nổi bật --}}
 <section class="featured-categories container mb-5">
-    <h2 class="section-title text-center">Danh mục nổi bật</h2>
+    <h2 class="section-title">Danh mục nổi bật</h2>
     @if($categories && (is_object($categories) || is_array($categories)) && (is_object($categories) ? $categories->count() > 0 : count($categories) > 0))
     <div class="category-grid">
         @php
@@ -46,14 +47,15 @@
 
         @foreach($categories as $category)
             @php
-                $icon = $categoryIcons[$category->ten_danh_muc ?? ''] ?? 'fas fa-spray-can';
-                $genderFilter = $genderMap[$category->ten_danh_muc ?? ''] ?? '';
+                $categoryName = $category->ten_danh_muc ?? '';
+                $icon = $categoryIcons[$categoryName] ?? 'fas fa-spray-can';
+                $genderFilter = $genderMap[$categoryName] ?? '';
                 $link = '/products';
                 if ($genderFilter !== '') $link .= '?gender=' . urlencode($genderFilter);
             @endphp
             <a href="{{ $link }}" class="category-card">
                 <div class="category-icon"><i class="{{ $icon }}"></i></div>
-                <h5 class="category-name">{{ $category->ten_danh_muc }}</h5>
+                <h5 class="category-name">{{ $categoryName }}</h5>
             </a>
         @endforeach
     </div>
@@ -62,9 +64,9 @@
     @endif
 </section>
 
-<!-- 3. Sản phẩm mới nhất -->
+{{-- 3. Sản phẩm mới nhất --}}
 <section class="product-section container mb-5">
-    <h2 class="section-title text-center">Sản phẩm mới nhất</h2>
+    <h2 class="section-title">Sản phẩm mới nhất</h2>
     @if($newProducts && (is_object($newProducts) || is_array($newProducts)) && (is_object($newProducts) ? $newProducts->count() > 0 : count($newProducts) > 0))
     <div class="product-slider-section">
         <div class="swiper product-slider">
@@ -82,9 +84,9 @@
     @endif
 </section>
 
-<!-- 4. Sản phẩm khuyến mãi -->
+{{-- 4. Sản phẩm khuyến mãi --}}
 <section class="product-section container mb-5">
-    <h2 class="section-title text-center">Đang khuyến mãi</h2>
+    <h2 class="section-title">Đang khuyến mãi</h2>
     @if($saleProducts && (is_object($saleProducts) || is_array($saleProducts)) && (is_object($saleProducts) ? $saleProducts->count() > 0 : count($saleProducts) > 0))
     <div class="product-slider-section">
         <div class="swiper sale-product-slider">
@@ -102,10 +104,10 @@
     @endif
 </section>
 
-<!-- 5. Thương hiệu nổi bật -->
-<section class="brands-section py-5 mb-5" style="background-color: var(--color-surface);">
+{{-- 5. Thương hiệu nổi bật --}}
+<section class="brands-section py-5 mb-5">
     <div class="container">
-        <h2 class="section-title text-center">Thương hiệu nổi bật</h2>
+        <h2 class="section-title">Thương hiệu nổi bật</h2>
         @if($brands && (is_object($brands) || is_array($brands)) && (is_object($brands) ? $brands->count() > 0 : count($brands) > 0))
         <div class="swiper brand-slider">
             <div class="swiper-wrapper">
@@ -125,9 +127,9 @@
     </div>
 </section>
 
-<!-- 6. Bài viết mới nhất -->
+{{-- 6. Bài viết mới nhất --}}
 <section class="blog-section container mb-5">
-    <h2 class="section-title text-center">Tin tức & Bài viết</h2>
+    <h2 class="section-title">Tin tức & Bài viết</h2>
     @if($posts && (is_object($posts) || is_array($posts)) && (is_object($posts) ? $posts->count() > 0 : count($posts) > 0))
     <div class="row">
         @foreach($posts as $post)
@@ -151,3 +153,93 @@
 </section>
 
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ========== HERO SLIDER ==========
+    if (document.querySelector('.hero-slider')) {
+        new Swiper('.hero-slider', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+            speed: 1000,
+        });
+    }
+
+    // ========== PRODUCT SLIDERS ==========
+    const productSliderConfig = {
+        slidesPerView: 1.2,
+        spaceBetween: 16,
+        loop: false,
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+        },
+        breakpoints: {
+            576: {
+                slidesPerView: 2,
+                spaceBetween: 20,
+            },
+            768: {
+                slidesPerView: 3,
+                spaceBetween: 24,
+            },
+            992: {
+                slidesPerView: 4,
+                spaceBetween: 24,
+            },
+            1200: {
+                slidesPerView: 4,
+                spaceBetween: 30,
+            }
+        }
+    };
+
+    if (document.querySelector('.product-slider')) {
+        new Swiper('.product-slider', productSliderConfig);
+    }
+
+    if (document.querySelector('.sale-product-slider')) {
+        new Swiper('.sale-product-slider', productSliderConfig);
+    }
+
+    // ========== BRAND SLIDER ==========
+    if (document.querySelector('.brand-slider')) {
+        new Swiper('.brand-slider', {
+            slidesPerView: 2,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            breakpoints: {
+                576: {
+                    slidesPerView: 3,
+                    spaceBetween: 40,
+                },
+                768: {
+                    slidesPerView: 4,
+                    spaceBetween: 50,
+                },
+                992: {
+                    slidesPerView: 5,
+                    spaceBetween: 60,
+                },
+                1200: {
+                    slidesPerView: 6,
+                    spaceBetween: 70,
+                }
+            }
+        });
+    }
+});
+</script>
+@endpush
